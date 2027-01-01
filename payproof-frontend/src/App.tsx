@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { motion, MotionConfig } from 'framer-motion'
 import { warmBackend } from './api'
 import NavBar from './components/NavBar'
 import Dashboard from './pages/Dashboard'
@@ -31,6 +32,7 @@ export default function App() {
   }
 
   return (
+    <MotionConfig reducedMotion="user">
     <div style={{ minHeight: '100svh', background: 'var(--color-ink)' }}>
       <NavBar onNavMetrics={() => setView({ type: 'metrics' })}>
         <button
@@ -93,6 +95,12 @@ export default function App() {
       </NavBar>
 
 
+      <motion.div
+        key={view.type === 'case_detail' ? view.id : view.type}
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.25, ease: 'easeOut' }}
+      >
       {view.type === 'dashboard' && (
         <Dashboard onSelectCase={(id) => setView({ type: 'case_detail', id })} />
       )}
@@ -108,6 +116,8 @@ export default function App() {
       {view.type === 'metrics' && (
         <Metrics />
       )}
+      </motion.div>
     </div>
+    </MotionConfig>
   )
 }

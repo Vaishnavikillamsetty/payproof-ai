@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion'
 import type { Case } from '../types'
 import { formatAmount } from '../utils'
 
@@ -122,8 +123,11 @@ export default function SummaryStrip({ cases }: Props) {
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-7">
-      {stats.map((s) => (
-        <div
+      {stats.map((s, i) => (
+        <motion.div
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0, transition: { duration: 0.3, delay: i * 0.06, ease: 'easeOut' } }}
+          whileHover={{ y: -2, transition: { duration: 0.15 } }}
           key={s.label}
           className="card"
           style={{
@@ -185,7 +189,7 @@ export default function SummaryStrip({ cases }: Props) {
           >
             {s.sub}
           </div>
-        </div>
+        </motion.div>
       ))}
     </div>
   )

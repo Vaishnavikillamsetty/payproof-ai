@@ -4,6 +4,7 @@ import { api } from '../api'
 import type { Case } from '../types'
 import { matchesFilter, type FilterValue } from '../caseFilter'
 import CaseCard from '../components/CaseCard'
+import CaseFlow from '../components/CaseFlow'
 import FilterPills from '../components/FilterPills'
 import SummaryStrip from '../components/SummaryStrip'
 
@@ -78,6 +79,8 @@ export default function Dashboard({ onSelectCase }: Props) {
 
       {/* Summary strip */}
       <SummaryStrip cases={cases} />
+
+      {!loading && !error && <CaseFlow title="Where the cases are now" cases={cases} />}
 
       {/* Section label + filters */}
       <div

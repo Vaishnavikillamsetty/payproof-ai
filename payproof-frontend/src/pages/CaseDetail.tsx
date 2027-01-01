@@ -13,6 +13,8 @@ import {
 import CompletenessBar from '../components/CompletenessBar'
 import EvidencePanel from '../components/EvidencePanel'
 import AgentActivity from '../components/AgentActivity'
+import CaseFlow from '../components/CaseFlow'
+import Reveal from '../components/Reveal'
 import ClaimList from '../components/ClaimList'
 
 interface Props {
@@ -620,6 +622,8 @@ export default function CaseDetail({ caseId, onBack }: Props) {
         </div>
       </div>
 
+      <CaseFlow title="Progress of this case" current={c} />
+
       {/* ══════════════════════════════════════════════════════════════════════
           PART B: COMPACT OVERVIEW
           - AI recommendation and confidence
@@ -1172,6 +1176,7 @@ export default function CaseDetail({ caseId, onBack }: Props) {
           - Evidence upload trigger
           - Complete evidence file explorer
       ════════════════════════════════════════════════════════════════════════ */}
+      <Reveal>
       <section style={{ marginBottom: 36 }}>
         <SectionHeader
           title="Evidence Management"
@@ -1242,6 +1247,7 @@ export default function CaseDetail({ caseId, onBack }: Props) {
         {/* Evidence Explorer Panel */}
         <EvidencePanel evidenceList={c.evidence} audit={audit} onUploadClick={() => setIsUploadOpen(true)} />
       </section>
+      </Reveal>
 
       {/* ══════════════════════════════════════════════════════════════════════
           PART E: ADDITIONAL INVESTIGATION INFORMATION

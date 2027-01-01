@@ -10,6 +10,7 @@ import {
   Cell,
 } from 'recharts'
 import { api } from '../api'
+import Reveal from '../components/Reveal'
 import type { EvalMetrics, Case } from '../types'
 
 // ── Live statistics derived from actual case statuses ───────────────────────
@@ -212,6 +213,7 @@ export default function Metrics() {
       </div>
 
       {/* Confusion Matrix Chart */}
+      <Reveal className="chart-grow">
       <div className="card" style={{ padding: '32px 32px 48px 32px', marginBottom: 48 }}>
         <h3 className="font-mono text-slate" style={{ fontSize: 13, textTransform: 'uppercase', marginBottom: 32 }}>
           Confusion Matrix Distribution (N={cm.total})
@@ -233,7 +235,7 @@ export default function Metrics() {
                 contentStyle={{ background: 'var(--color-ink-light)', border: '1px solid var(--color-ink-border)', borderRadius: 4, fontFamily: 'var(--font-body)' }}
                 itemStyle={{ color: 'var(--color-white)' }}
               />
-              <Bar dataKey="count" radius={[0, 4, 4, 0]} barSize={40}>
+              <Bar dataKey="count" radius={[0, 4, 4, 0]} barSize={40} isAnimationActive={false}>
                 {data.map((entry, index) => (
                   <Cell key={`cell-${index}`} fill={entry.color} />
                 ))}
@@ -251,6 +253,8 @@ export default function Metrics() {
           </p>
         </div>
       </div>
+
+      </Reveal>
 
       {/* Divider between sections */}
       <div style={{ position: 'relative', textAlign: 'center', marginBottom: 48 }}>

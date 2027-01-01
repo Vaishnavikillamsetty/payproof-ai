@@ -78,11 +78,13 @@ export default function CompletenessBar({
         >
           <div
             style={{
-              width: `${effectivePct}%`,
+              width: '100%',
+              transform: `scaleX(${effectivePct / 100})`,
+              transformOrigin: 'left',
               height: '100%',
               background: color,
               borderRadius: 2,
-              transition: 'width 0.4s ease',
+              transition: 'transform 0.4s ease',
             }}
           />
         </div>

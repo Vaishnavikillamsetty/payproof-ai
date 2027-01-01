@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
+import type { Ref } from 'react'
 import type { Case } from '../types'
 import { formatAmount, formatDate, formatDisputeReason, shortTxn, statusTheme, aiRecommendationLabel, isDemoCase, lifecycleStatus } from '../utils'
 import CompletenessBar from './CompletenessBar'
@@ -7,6 +8,7 @@ interface Props {
   case_: Case
   index: number
   onSelect: (id: string) => void
+  ref?: Ref<HTMLDivElement>
 }
 
 const REC_COLORS: Record<string, string> = {
@@ -34,7 +36,7 @@ const STRENGTH_BG: Record<string, string> = {
   NOT_EVALUATED: 'rgba(100, 116, 139, 0.10)',
 }
 
-export default function CaseCard({ case_: c, index, onSelect }: Props) {
+export default function CaseCard({ case_: c, index, onSelect, ref }: Props) {
   const shouldReduceMotion = useReducedMotion()
   const lifecycle = lifecycleStatus(c.status, c.ai_recommendation, c.human_decision ?? c.final_action)
   const theme = statusTheme(lifecycle)
@@ -47,9 +49,12 @@ export default function CaseCard({ case_: c, index, onSelect }: Props) {
 
   return (
     <motion.div
+      ref={ref}
+      layout="position"
+      exit={{ opacity: 0 }}
       initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
       animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-      transition={{ duration: 0.22, delay: shouldReduceMotion ? 0 : index * 0.05, ease: 'easeOut' }}
+      transition={{ duration: 0.22, delay: shouldReduceMotion ? 0 : Math.min(index, 6) * 0.05, ease: 'easeOut', layout: { duration: 0.25, delay: 0 } }}
       style={{ cursor: 'pointer' }}
       onClick={() => onSelect(c.id)}
       role="button"

@@ -167,3 +167,119 @@ button:disabled {
 ::-webkit-scrollbar-track { background: var(--color-ink); }
 ::-webkit-scrollbar-thumb { background: var(--color-ink-border); border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--color-slate); }
+
+/* --------------------------------------------------------------------------
+   Case flow — the path from claim to decision
+   -------------------------------------------------------------------------- */
+.case-flow { padding: 18px 20px 20px; margin: 28px 0; }
+.case-flow-title {
+  margin-bottom: 16px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-slate-light);
+}
+.case-flow ol { display: grid; grid-template-columns: repeat(5, 1fr); list-style: none; }
+.case-flow li {
+  position: relative;
+  padding-right: 16px;
+  animation: flow-in 0.35s ease-out both;
+  animation-delay: calc(var(--step) * 70ms);
+}
+.case-flow-node {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  width: max-content;
+  height: 34px;
+  padding: 0 8px;
+  margin-bottom: 10px;
+  border: 1px solid var(--color-slate);
+  border-radius: 17px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.case-flow strong { display: block; font-size: 13px; font-weight: 600; }
+.case-flow-text { display: block; font-size: 12px; line-height: 1.4; color: var(--color-slate-light); }
+
+.case-flow-line {
+  position: absolute;
+  top: 17px;
+  left: 42px;
+  right: 8px;
+  height: 1px;
+  background: var(--color-slate);
+  opacity: 0.8;
+}
+/* As long as the line, so moving it by 100% takes the dot from one end to the other. */
+.case-flow-dot {
+  position: absolute;
+  inset: -2px 0 auto;
+  height: 5px;
+  animation: flow-x 5s ease-in-out infinite;
+  animation-delay: calc(var(--step) * 1s);
+  opacity: 0;
+}
+.case-flow-dot::before {
+  content: '';
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-teal);
+}
+
+.case-flow [data-state='done'] .case-flow-node { border-color: var(--color-teal); color: var(--color-teal); }
+.case-flow [data-state='done'] .case-flow-line { background: var(--color-teal); }
+.case-flow [data-state='current'] .case-flow-node {
+  border-color: var(--color-teal);
+  background: var(--color-teal);
+  color: var(--color-ink);
+}
+.case-flow [data-state='next'] .case-flow-node,
+.case-flow [data-state='next'] strong { color: var(--color-slate-light); }
+.case-flow [data-state='current'] .case-flow-dot { animation-duration: 2.5s; animation-name: flow-x-full; animation-delay: 0s; }
+
+@media (max-width: 767px) {
+  .case-flow ol { grid-template-columns: 1fr; }
+  .case-flow li { min-height: 62px; padding: 0 0 0 52px; }
+  .case-flow li:last-child { min-height: 0; }
+  .case-flow-node { position: absolute; top: 0; left: 0; }
+  .case-flow-line { top: 38px; bottom: 4px; left: 17px; right: auto; width: 1px; height: auto; }
+  .case-flow-dot { inset: 0 auto 0 -2px; height: 100%; animation-name: flow-y; }
+  .case-flow [data-state='current'] .case-flow-dot { animation-name: flow-y-full; }
+}
+
+/* Chart bars grow from the axis once the chart is on screen. */
+.chart-grow .recharts-bar-rectangle { transform-box: fill-box; transform-origin: left; transform: scaleX(0); }
+.chart-grow.seen .recharts-bar-rectangle { transform: none; animation: grow-x 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes grow-x { from { transform: scaleX(0); } }
+@keyframes flow-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes flow-x {
+  0% { opacity: 0; transform: translateX(0); }
+  4%, 16% { opacity: 1; }
+  20%, 100% { opacity: 0; transform: translateX(100%); }
+}
+@keyframes flow-y {
+  0% { opacity: 0; transform: translateY(0); }
+  4%, 16% { opacity: 1; }
+  20%, 100% { opacity: 0; transform: translateY(100%); }
+}
+@keyframes flow-x-full {
+  0% { opacity: 0; transform: translateX(0); }
+  15%, 75% { opacity: 1; }
+  90%, 100% { opacity: 0; transform: translateX(100%); }
+}
+@keyframes flow-y-full {
+  0% { opacity: 0; transform: translateY(0); }
+  15%, 75% { opacity: 1; }
+  90%, 100% { opacity: 0; transform: translateY(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .chart-grow .recharts-bar-rectangle { transform: none; }
+}
