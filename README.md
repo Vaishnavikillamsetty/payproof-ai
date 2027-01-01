@@ -1,92 +1,106 @@
 # PayProof AI
 
-PayProof AI is an AI-assisted payment risk analysis and review system developed as a full-stack web application. The main purpose of the project is to help organize and review payment-related cases in a simple and structured way.
+Helps a reviewer decide disputed payments. It collects the evidence for a case, checks it with fixed rules and AI, and leaves the decision to a person.
 
-The system allows a reviewer to create payment cases, add evidence and claims, check risk indicators, and review the available information before making a decision. Rule-based checks are used to identify possible risk conditions, while AI is used to provide additional analysis and support during the review process.
+![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat&logo=fastapi&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white)
 
-The system follows a human-in-the-loop approach. This means that AI does not make the final decision by itself. A human reviewer can check the case information, evidence, claims, rule flags, and AI analysis before taking the final action.
+**Live page:** https://payproof-frontend.vercel.app
+The case server was offline when this was last checked, so cases may not load.
 
-PayProof AI also maintains an audit log to record important activities and case status changes. This makes the review process easier to track and understand.
+Built for the Razorpay AI Buildathon.
 
-The frontend of the application is developed using React, TypeScript, Vite, and Tailwind CSS. The backend is developed using FastAPI. PostgreSQL is used as the database and SQLAlchemy is used for database operations. OpenRouter is used for AI-assisted analysis. The frontend and backend are deployed using Vercel and Render.
+## How it works
 
-Overall, PayProof AI demonstrates how full-stack development, database management, rule-based analysis, AI assistance, and human review can be combined to build a practical payment-risk review system.
+```mermaid
+flowchart LR
+    C["Dispute<br/>opened"] --> E["Collect evidence<br/>payment, delivery,<br/>OTP, messages"]
+    E --> R["Rule checks<br/>find contradictions"]
+    R --> A["AI checks<br/>the claim"]
+    A --> H{"Human<br/>review"}
+    H -- "approve or contest" --> D["Decision<br/>recorded"]
+    H -- "more evidence" --> E
+    H -- "escalate" --> X["Escalated"]
+```
 
----
+Every step is written to an audit log. The AI only suggests an action, and a case is never resolved without a person.
 
-## 🚀 Live Demo
+## Features
 
-**PayProof AI:** https://payproof-frontend.vercel.app/
+- Evidence completeness score from 0 to 100
+- Rules for cases such as amount mismatches, conflicting OTP records, or a "not received" claim on a delivered order
+- AI recommendation with a confidence score, and a rule-based backup when the AI is unavailable
+- Signature checks on Razorpay webhooks
+- Case history, audit log and a metrics page
 
----
+## Run it locally
 
-## Core Features
+You need Python (tested with 3.10), [Node.js](https://nodejs.org/) 22 and [PostgreSQL](https://www.postgresql.org/) with an empty database named `payproof`.
 
-- **Case Management:** Reviewers can create payment cases and organize them by attaching relevant evidence (e.g., gateway logs, delivery confirmations, OTP logs) and claims.
-- **Rule-Based Analysis:** Deterministic rule-based checks automatically scan incoming cases to identify possible risk conditions and contradictions.
-- **AI-Assisted Investigation:** Leverages OpenRouter to process complex evidence and produce structured recommendations, alongside a confidence score.
-- **Human-in-the-Loop:** Flags cases for manual review. A human reviewer checks case information, evidence, claims, rule flags, and AI analysis before taking the final action.
-- **Audit Log:** Automatically maintains a secure audit log to record important activities and case status changes for transparency.
+**1. Start the API** at http://localhost:8000
 
-## Architecture
-
-1. **Backend (`/payproof-backend`)**: A FastAPI Python backend utilizing SQLAlchemy for PostgreSQL, featuring a custom rule engine and OpenRouter AI agents pipeline.
-2. **Frontend (`/payproof-frontend`)**: A React + Vite application written in TypeScript, leveraging Tailwind CSS for styling and Recharts for live dashboard metrics.
-
-### System Flow
-1. **Case Ingestion:** Cases are created and enter the system.
-2. **Data Collection:** Evidence and claims are attached to the case.
-3. **Rule Engine:** Deterministic timelines and basic contradictions are flagged.
-4. **AI Investigation:** OpenRouter processes the evidence and outputs a `recommended_action`, `confidence`, and analysis summary.
-5. **Human Review:** Analysts review the findings on the frontend, choosing to approve or override the AI recommendation before taking the final action.
-6. **Audit Logging:** Final decisions and state changes are recorded in the system's audit log.
-
-## Setup Instructions
-
-### Prerequisites
-- Python 3.10+
-- Node.js 18+
-- PostgreSQL
-- OpenRouter API Key
-
-### Backend Setup
 ```bash
-cd payproof-backend
+git clone https://github.com/Vaishnavikillamsetty/payproof-ai.git
+cd payproof-ai/payproof-backend
+python -m venv venv
+```
+
+Activate the environment with `venv\Scripts\activate` on Windows, or `source venv/bin/activate` on macOS and Linux. Then:
+
+```bash
 pip install -r requirements.txt
+cp .env.example .env
+```
 
-# Run initial migrations
-python migrate_db.py
+Put your PostgreSQL password in `DATABASE_URL` in `.env`. Create the tables and sample data, then start the server:
 
-# Seed demo data
-python seed_evidence_db.py
-
-# Start the API server
+```bash
+python -m app.db.init_db
 uvicorn app.main:app --reload
 ```
 
-### Frontend Setup
+**2. Start the website** in a second terminal, from the project folder. It opens at http://localhost:5173
+
 ```bash
 cd payproof-frontend
 npm install
-
-# Start the dev server
 npm run dev
 ```
 
-### Environment Variables
-Create a `.env` file in the `payproof-backend` directory:
-```
-ENVIRONMENT=development
-DEMO_MODE=true
-DATABASE_URL=postgresql://postgres:postgres@localhost:5432/payproof
-OPENROUTER_API_KEY=your_openrouter_api_key_here
-```
+With `MOCK_VERIFIER=true`, the default, it runs without an AI key. To use real AI, set it to `false` and add `OPENROUTER_API_KEY`.
 
-## Testing
+## Settings
 
-The backend includes a comprehensive pytest suite covering the API, rule engine, orchestrator, and AI agent fallback behaviors.
+| Variable | Purpose |
+| --- | --- |
+| `DATABASE_URL` | PostgreSQL address. Keep the `postgresql+psycopg://` start |
+| `MOCK_VERIFIER` | `true` uses fixed rules instead of AI |
+| `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` | Needed for real AI analysis |
+| `CORS_ORIGINS` | Websites that may call the API |
+| `INTERNAL_ADMIN_TOKEN` | Turns on the webhook retry endpoint |
+| `RAZORPAY_MODE` | `demo` uses simulated payments. `live` needs the `RAZORPAY_*` keys |
+| `VITE_API_URL` | Website setting: the API's address when hosted |
+
+## Tests
+
+There are 92 backend tests and 10 frontend tests. The backend tests need a PostgreSQL database, so use a separate one for testing.
 
 ```bash
 cd payproof-backend
-pytest -v
+pytest
+
+cd ../payproof-frontend
+npm test
 ```
+
+## Current limits
+
+Payment records are simulated, and reviewers do not have accounts yet. Use it as a demo, not with real customer data.
+
+## Author
+
+Built by [Vaishnavi Killamsetty](https://github.com/Vaishnavikillamsetty). Released under the [MIT License](LICENSE).
