@@ -158,19 +158,9 @@ export default function Dashboard({ onSelectCase }: Props) {
             {error}
           </span>
           <div className="font-body" style={{ fontSize: 13, marginTop: 8, color: "var(--color-slate)" }}>
-            Make sure{" "}
-            <code
-              style={{
-                fontFamily: "var(--font-mono)",
-                background: "rgba(255,255,255,0.06)",
-                padding: "2px 8px",
-                borderRadius: 4,
-                fontSize: 12,
-              }}
-            >
-              uvicorn app.main:app --reload
-            </code>{" "}
-            is running on port 8000.
+            {import.meta.env.DEV
+              ? "Start the backend with: uvicorn app.main:app --reload"
+              : "The demo server may be waking up, which can take about a minute. This page retries by itself."}
           </div>
         </div>
       )}

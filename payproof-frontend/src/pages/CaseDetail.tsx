@@ -176,6 +176,7 @@ export default function CaseDetail({ caseId, onBack }: Props) {
         setData({ case: c, audit: a })
         setError(null)
         setLoading(false)
+        return c.status
       })
       .catch((err: Error) => {
         setError(err.message)
@@ -188,13 +189,13 @@ export default function CaseDetail({ caseId, onBack }: Props) {
     let pollInterval: number | undefined
 
     const poll = () => {
-      loadData().then(() => {
+      loadData().then((status) => {
         if (!isMounted) return
         if (
-          data?.case?.status === 'new' ||
-          data?.case?.status === 'investigating' ||
-          data?.case?.status === 'OPEN' ||
-          data?.case?.status === 'INVESTIGATING'
+          status === 'new' ||
+          status === 'investigating' ||
+          status === 'OPEN' ||
+          status === 'INVESTIGATING'
         ) {
           if (!pollInterval) pollInterval = window.setInterval(poll, 3000)
         } else {

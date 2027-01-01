@@ -305,7 +305,7 @@ def retry_webhook_processing(
     import secrets
     from app.config import settings
     
-    if not x_internal_token or not secrets.compare_digest(x_internal_token, settings.internal_admin_token):
+    if not settings.internal_admin_token or not x_internal_token or not secrets.compare_digest(x_internal_token, settings.internal_admin_token):
         raise HTTPException(status_code=401, detail="Unauthorized")
 
     event = db.query(WebhookEvent).filter(WebhookEvent.id == event_id).first()

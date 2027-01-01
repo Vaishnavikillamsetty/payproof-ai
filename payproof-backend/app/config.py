@@ -9,7 +9,10 @@ class Settings(BaseSettings):
     # Legacy Anthropic fields kept as empty strings so nothing else breaks
     anthropic_api_key: str = ""
     anthropic_model: str = "claude-3-5-sonnet-20241022"
-    internal_admin_token: str = "dev_admin_token"
+    # The webhook retry endpoint is off until this is set.
+    internal_admin_token: str = ""
+    # Websites allowed to call this API, separated by commas
+    cors_origins: str = "https://payproof-frontend.vercel.app,http://localhost:5173,http://127.0.0.1:5173"
     mock_verifier: bool = True
     
     environment: str = "development"

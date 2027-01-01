@@ -35,9 +35,6 @@ def get_current_reviewer_id(
             token = parts[1].strip()
             if "@" in token:
                 return token
-            # If standard dev token
-            if token == "dev_admin_token":
-                return "admin@payproof.internal"
             return f"user_{token[:8]}"
 
     # Derive from client host or session
