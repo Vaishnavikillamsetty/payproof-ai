@@ -18,17 +18,19 @@ const AUTO_RESOLVED_STATUSES = new Set([
   'strong_case', 'resolved', 'accept', 'contest', 'won', 'closed',
 ])
 const HUMAN_REVIEW_STATUSES = new Set([
-  'human_review', 'escalate', 'request_more_evidence',
+  'human_review', 'escalate', 'escalated', 'request_more_evidence', 'evidence_requested',
 ])
 const INSUFFICIENT_EVIDENCE_STATUSES = new Set(['weak_case'])
 // "Processed" = investigation finished (exclude cases still queued/investigating)
 const IN_FLIGHT_STATUSES = new Set(['new', 'investigating'])
 
 function computeLiveStats(cases: Case[]) {
-  const processed = cases.filter(c => !IN_FLIGHT_STATUSES.has(c.status))
-  const autoResolved = processed.filter(c => AUTO_RESOLVED_STATUSES.has(c.status))
-  const humanReview = processed.filter(c => HUMAN_REVIEW_STATUSES.has(c.status))
-  const insufficient = processed.filter(c => INSUFFICIENT_EVIDENCE_STATUSES.has(c.status))
+  // The server sends statuses in capitals, such as ESCALATED.
+  const statusOf = (c: Case) => c.status.toLowerCase()
+  const processed = cases.filter(c => !IN_FLIGHT_STATUSES.has(statusOf(c)))
+  const autoResolved = processed.filter(c => AUTO_RESOLVED_STATUSES.has(statusOf(c)))
+  const humanReview = processed.filter(c => HUMAN_REVIEW_STATUSES.has(statusOf(c)))
+  const insufficient = processed.filter(c => INSUFFICIENT_EVIDENCE_STATUSES.has(statusOf(c)))
   // Contradictions: derived from the actual backend contradiction_detected flag
   const contradictions = processed.filter(c => c.contradiction_detected)
   return {
@@ -330,7 +332,7 @@ export default function Metrics() {
         <div style={{ marginTop: 24, paddingTop: 16, borderTop: '1px solid var(--color-ink-border)' }}>
           <p className="font-body text-slate-light" style={{ fontSize: 12, margin: 0, lineHeight: 1.5 }}>
             Status mapping: <em>Auto-Resolved</em> includes statuses strong_case, resolved, accept, contest, won, closed.
-            <em> Human Review</em> includes human_review, escalate, request_more_evidence.
+            <em> Human Review</em> includes escalated and evidence_requested.
             <em> Contradictions</em> are cases where contradicting evidence was detected by the rules engine.
           </p>
         </div>

@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { api } from '../api'
-import type { Case, CaseStatus } from '../types'
+import type { Case } from '../types'
+import { matchesFilter, type FilterValue } from '../caseFilter'
 import CaseCard from '../components/CaseCard'
 import FilterPills from '../components/FilterPills'
 import SummaryStrip from '../components/SummaryStrip'
-
-type FilterValue = CaseStatus | 'all'
 
 interface Props {
   onSelectCase: (id: string) => void
@@ -42,18 +41,7 @@ export default function Dashboard({ onSelectCase }: Props) {
     return () => clearInterval(id)
   }, [])
 
-  const filterGroups: Partial<Record<FilterValue, string[]>> = {
-    'all': [],
-    'strong_case': ['strong_case', 'accept', 'contest', 'pending_review'],
-    'human_review': ['human_review', 'escalate', 'escalated'],
-    'request_more_evidence': ['request_more_evidence', 'evidence_requested', 'weak_case'],
-    'investigating': ['investigating', 'new', 'under_review', 'action_required'],
-    'closed': ['closed', 'resolved', 'won', 'lost']
-  }
-
-  const filtered = filter === 'all' 
-    ? cases 
-    : cases.filter((c) => filterGroups[filter]?.includes(c.status) ?? c.status === filter)
+  const filtered = cases.filter((c) => matchesFilter(c, filter))
 
   return (
     <main style={{ maxWidth: 1200, margin: "0 auto", padding: "32px 24px" }}>
