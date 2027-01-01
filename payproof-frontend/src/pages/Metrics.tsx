@@ -91,7 +91,7 @@ export default function Metrics() {
   if (loadingMetrics) {
     return (
       <div style={{ padding: 60, textAlign: 'center', color: 'var(--color-slate)' }}>
-        <div style={{ animation: 'spin 1s linear infinite', display: 'inline-block', marginBottom: 16 }}>◒</div>
+        <div style={{ animation: 'spin 0.8s linear infinite', width: 36, height: 36, margin: '0 auto 16px', border: '5px solid var(--color-ink-border)', borderTopColor: 'var(--color-teal)', borderRadius: '50%' }} />
         <div className="font-body">Loading evaluation metrics...</div>
       </div>
     )
@@ -100,7 +100,7 @@ export default function Metrics() {
   if (errorMetrics || !metrics) {
     return (
       <div style={{ padding: 60, textAlign: 'center', color: 'var(--color-red)' }}>
-        <div className="font-mono">ERROR</div>
+        <div className="font-mono">Error</div>
         <div className="font-body">{errorMetrics}</div>
       </div>
     )
@@ -124,7 +124,7 @@ export default function Metrics() {
       <div style={{ marginBottom: 40 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
           <div style={{ width: 3, height: 20, background: 'var(--color-teal)', borderRadius: 2, flexShrink: 0 }} />
-          <span className="font-mono" style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--color-teal)' }}>
+          <span className="font-mono" style={{ fontSize: 14, fontWeight: 600, color: 'var(--color-teal)' }}>
             System Evaluation
           </span>
         </div>
@@ -139,7 +139,7 @@ export default function Metrics() {
       ════════════════════════════════════════════════════════════════════════ */}
       <div style={{ marginBottom: 8 }}>
         <span className="font-mono" style={{
-          fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase',
+          fontSize: 14,
           color: 'var(--color-slate)', display: 'block', marginBottom: 4,
         }}>
           Section A
@@ -147,14 +147,14 @@ export default function Metrics() {
         <h2 className="font-body text-white" style={{ fontSize: 20, fontWeight: 600, marginBottom: 4 }}>
           Fixed Benchmark
         </h2>
-        <p className="font-body text-slate-light" style={{ fontSize: 13, marginBottom: 16 }}>
+        <p className="font-body text-slate-light" style={{ fontSize: 15, marginBottom: 16 }}>
           Synthetic 30-case held-out evaluation set. These numbers do <em>not</em> change when you submit live cases.
         </p>
       </div>
 
       {/* Explanation Block */}
       <div style={{ background: 'var(--color-ink-light)', padding: '20px 24px', borderRadius: 6, marginBottom: 32, border: '1px solid var(--color-ink-border)' }}>
-        <h3 className="font-mono text-slate" style={{ fontSize: 12, textTransform: 'uppercase', marginBottom: 16 }}>Metric Definitions</h3>
+        <h3 className="font-mono text-slate" style={{ fontSize: 14, marginBottom: 16 }}>Metric Definitions</h3>
         <ul className="font-body text-slate-light" style={{ fontSize: 14, lineHeight: 1.6, paddingLeft: 20, margin: '0 0 16px 0' }}>
           <li><strong style={{ color: 'var(--color-teal)' }}>True Positive (Correct):</strong> An ambiguous case correctly routed to human review.</li>
           <li><strong style={{ color: 'var(--color-amber)' }}>False Positive (Cost):</strong> A clear case unnecessarily routed to human review (wasted manual effort).</li>
@@ -168,22 +168,22 @@ export default function Metrics() {
       </div>
 
       {/* Precision / Recall */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, marginBottom: 32 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 20, marginBottom: 32 }}>
         <div className="card" style={{ padding: 32, textAlign: 'center' }}>
-          <div className="font-mono text-slate" style={{ fontSize: 13, textTransform: 'uppercase', marginBottom: 12 }}>Precision</div>
+          <div className="font-mono text-slate" style={{ fontSize: 15, marginBottom: 12 }}>Precision</div>
           <div className="font-body text-white" style={{ fontSize: 48, fontWeight: 700 }}>
             {(rates.precision * 100).toFixed(1)}%
           </div>
-          <div className="font-body text-slate-light" style={{ fontSize: 13, marginTop: 8 }}>
+          <div className="font-body text-slate-light" style={{ fontSize: 15, marginTop: 8 }}>
             % of auto-flagged cases that actually required review
           </div>
         </div>
         <div className="card" style={{ padding: 32, textAlign: 'center' }}>
-          <div className="font-mono text-slate" style={{ fontSize: 13, textTransform: 'uppercase', marginBottom: 12 }}>Recall</div>
+          <div className="font-mono text-slate" style={{ fontSize: 15, marginBottom: 12 }}>Recall</div>
           <div className="font-body text-white" style={{ fontSize: 48, fontWeight: 700 }}>
             {(rates.recall * 100).toFixed(1)}%
           </div>
-          <div className="font-body text-slate-light" style={{ fontSize: 13, marginTop: 8 }}>
+          <div className="font-body text-slate-light" style={{ fontSize: 15, marginTop: 8 }}>
             % of ambiguous cases correctly caught by the policy gate
           </div>
         </div>
@@ -191,10 +191,10 @@ export default function Metrics() {
 
       {/* Benchmark Business Impact */}
       <div className="card" style={{ padding: 32, marginBottom: 32, borderLeft: '4px solid var(--color-amber)' }}>
-        <h3 className="font-mono text-slate" style={{ fontSize: 13, textTransform: 'uppercase', marginBottom: 4 }}>
+        <h3 className="font-mono text-slate" style={{ fontSize: 15, marginBottom: 4 }}>
           Benchmark Business Impact
         </h3>
-        <p className="font-mono text-slate-light" style={{ fontSize: 11, marginBottom: 16 }}>
+        <p className="font-mono text-slate-light" style={{ fontSize: 14, marginBottom: 16 }}>
           Based on the synthetic 30-case evaluation set — not affected by live submissions.
         </p>
         <p className="font-body text-white" style={{ fontSize: 16, lineHeight: 1.5, marginBottom: 20 }}>
@@ -202,7 +202,7 @@ export default function Metrics() {
         </p>
         <div style={{
           padding: 16,
-          background: biz.unsafe_resolves > 0 ? 'rgba(214, 72, 60, 0.1)' : 'rgba(63, 167, 150, 0.1)',
+          background: biz.unsafe_resolves > 0 ? 'rgba(205, 32, 44, 0.1)' : 'rgba(36, 72, 214, 0.1)',
           borderRadius: 6,
           border: `1px solid ${biz.unsafe_resolves > 0 ? 'var(--color-red)' : 'var(--color-teal)'}`,
         }}>
@@ -215,23 +215,23 @@ export default function Metrics() {
       {/* Confusion Matrix Chart */}
       <Reveal className="chart-grow">
       <div className="card" style={{ padding: '32px 32px 48px 32px', marginBottom: 48 }}>
-        <h3 className="font-mono text-slate" style={{ fontSize: 13, textTransform: 'uppercase', marginBottom: 32 }}>
+        <h3 className="font-mono text-slate" style={{ fontSize: 15, marginBottom: 32 }}>
           Confusion Matrix Distribution (N={cm.total})
         </h3>
         <div style={{ width: '100%', height: 300 }}>
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={data} layout="vertical" margin={{ top: 0, right: 30, left: 0, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--color-ink-border)" horizontal={true} vertical={false} />
-              <XAxis type="number" stroke="var(--color-slate)" tick={{ fontFamily: 'var(--font-mono)', fontSize: 11 }} />
+              <XAxis type="number" stroke="var(--color-slate)" tick={{ fontFamily: 'var(--font-mono)', fontSize: 14 }} />
               <YAxis
                 dataKey="name"
                 type="category"
                 width={160}
                 stroke="var(--color-slate)"
-                tick={{ fontFamily: 'var(--font-mono)', fontSize: 11 }}
+                tick={{ fontFamily: 'var(--font-mono)', fontSize: 14 }}
               />
               <Tooltip
-                cursor={{ fill: 'rgba(255,255,255,0.05)' }}
+                cursor={{ fill: 'rgba(13, 27, 38, 0.05)' }}
                 contentStyle={{ background: 'var(--color-ink-light)', border: '1px solid var(--color-ink-border)', borderRadius: 4, fontFamily: 'var(--font-body)' }}
                 itemStyle={{ color: 'var(--color-white)' }}
               />
@@ -244,7 +244,7 @@ export default function Metrics() {
           </ResponsiveContainer>
         </div>
         <div style={{ marginTop: 32, paddingTop: 24, borderTop: '1px solid var(--color-ink-border)' }}>
-          <h4 className="font-mono text-slate" style={{ fontSize: 11, textTransform: 'uppercase', marginBottom: 12 }}>Data Interpretation</h4>
+          <h4 className="font-mono text-slate" style={{ fontSize: 14, marginBottom: 12 }}>Data Interpretation</h4>
           <p className="font-body text-slate-light" style={{ fontSize: 14, lineHeight: 1.6 }}>
             The current policy is {cm.false_negatives === 0 && cm.false_positives > 0 ? 'conservative' : 'balanced'}.
             It achieved {cm.false_negatives} unsafe auto-resolves on this synthetic evaluation set, but {cm.false_positives} cases
@@ -260,7 +260,7 @@ export default function Metrics() {
       <div style={{ position: 'relative', textAlign: 'center', marginBottom: 48 }}>
         <div style={{ position: 'absolute', top: '50%', left: 0, right: 0, height: 1, background: 'var(--color-ink-border)' }} />
         <span className="font-mono text-slate" style={{
-          position: 'relative', fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase',
+          position: 'relative', fontSize: 14,
           background: 'var(--color-ink)', padding: '0 16px',
         }}>
           Live Data
@@ -274,7 +274,7 @@ export default function Metrics() {
       ════════════════════════════════════════════════════════════════════════ */}
       <div style={{ marginBottom: 8 }}>
         <span className="font-mono" style={{
-          fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase',
+          fontSize: 14,
           color: 'var(--color-slate)', display: 'block', marginBottom: 4,
         }}>
           Section B
@@ -282,7 +282,7 @@ export default function Metrics() {
         <h2 className="font-body text-white" style={{ fontSize: 20, fontWeight: 600, marginBottom: 4 }}>
           Live Case Activity
         </h2>
-        <p className="font-body text-slate-light" style={{ fontSize: 13, marginBottom: 24 }}>
+        <p className="font-body text-slate-light" style={{ fontSize: 15, marginBottom: 24 }}>
           Counts from cases currently in the database. Updates automatically every 10 s.
           {loadingCases && <span style={{ marginLeft: 8, color: 'var(--color-slate)' }}>Loading...</span>}
         </p>
@@ -327,14 +327,14 @@ export default function Metrics() {
 
         {live.total === 0 && !loadingCases && (
           <div style={{ marginTop: 16, padding: '12px 16px', background: 'rgba(91,107,124,0.1)', borderRadius: 6, borderLeft: '3px solid var(--color-ink-border)' }}>
-            <p className="font-body text-slate" style={{ fontSize: 13, margin: 0 }}>
+            <p className="font-body text-slate" style={{ fontSize: 15, margin: 0 }}>
               No cases submitted yet. Create a case from the dashboard to see live statistics update here.
             </p>
           </div>
         )}
 
         <div style={{ marginTop: 24, paddingTop: 16, borderTop: '1px solid var(--color-ink-border)' }}>
-          <p className="font-body text-slate-light" style={{ fontSize: 12, margin: 0, lineHeight: 1.5 }}>
+          <p className="font-body text-slate-light" style={{ fontSize: 14, margin: 0, lineHeight: 1.5 }}>
             Status mapping: <em>Auto-Resolved</em> includes statuses strong_case, resolved, accept, contest, won, closed.
             <em> Human Review</em> includes escalated and evidence_requested.
             <em> Contradictions</em> are cases where contradicting evidence was detected by the rules engine.
@@ -344,7 +344,7 @@ export default function Metrics() {
 
       {/* Footer note */}
       <div style={{ marginTop: 24, textAlign: 'center' }}>
-        <p className="font-body text-slate-light" style={{ fontSize: 12 }}>
+        <p className="font-body text-slate-light" style={{ fontSize: 14 }}>
           * Section A benchmark metrics are computed from a fixed 30-case evaluation set, separate from live cases you submit.
         </p>
       </div>

@@ -132,10 +132,10 @@ export default function SummaryStrip({ cases }: Props) {
           className="card"
           style={{
             padding: '18px 20px',
-            background: 'linear-gradient(180deg, #141E2D 0%, #0E1624 100%)',
+            background: 'var(--color-ink-light)',
             border: '1px solid var(--color-ink-border)',
             borderRadius: 8,
-            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.35)',
+            boxShadow: 'none',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'space-between',
@@ -144,13 +144,13 @@ export default function SummaryStrip({ cases }: Props) {
           }}
           onMouseEnter={(e) => {
             const el = e.currentTarget as HTMLElement
-            el.style.borderColor = '#2A3D55'
-            el.style.boxShadow = '0 4px 16px rgba(0,0,0,0.45)'
+            el.style.borderColor = '#7f98a6'
+            el.style.boxShadow = 'none'
           }}
           onMouseLeave={(e) => {
             const el = e.currentTarget as HTMLElement
             el.style.borderColor = 'var(--color-ink-border)'
-            el.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.35)'
+            el.style.boxShadow = 'none'
           }}
         >
           <div>
@@ -170,10 +170,9 @@ export default function SummaryStrip({ cases }: Props) {
             <div
               className="font-body"
               style={{
-                fontSize: 13,
+                fontSize: 15,
                 fontWeight: 600,
                 color: 'var(--color-white)',
-                letterSpacing: '0.01em',
                 marginBottom: 8,
               }}
             >
@@ -182,7 +181,7 @@ export default function SummaryStrip({ cases }: Props) {
           </div>
           <div
             style={{
-              fontSize: 11,
+              fontSize: 14,
               lineHeight: 1.45,
               color: 'var(--color-slate-light)',
             }}

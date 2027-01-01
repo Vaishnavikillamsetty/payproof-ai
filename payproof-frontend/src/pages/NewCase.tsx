@@ -94,11 +94,9 @@ export default function NewCase({ onCancel, onSuccess }: Props) {
   const labelStyle = {
     display: 'block',
     fontFamily: 'var(--font-mono)',
-    fontSize: 11,
+    fontSize: 14,
     color: 'var(--color-slate-light)',
-    marginBottom: 7,
-    textTransform: 'uppercase' as const,
-    letterSpacing: '0.08em',
+    marginBottom: 7 as const,
     fontWeight: 600,
   }
 
@@ -108,7 +106,7 @@ export default function NewCase({ onCancel, onSuccess }: Props) {
       <div style={{ marginBottom: 36 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
           <div style={{ width: 3, height: 20, background: 'var(--color-teal)', borderRadius: 2, flexShrink: 0 }} />
-          <span className="font-mono" style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--color-teal)' }}>
+          <span className="font-mono" style={{ fontSize: 14, fontWeight: 600, color: 'var(--color-teal)' }}>
             Case Submission
           </span>
         </div>
@@ -119,26 +117,25 @@ export default function NewCase({ onCancel, onSuccess }: Props) {
 
       {error && (
         <div style={{
-          background: 'rgba(224, 82, 82, 0.08)',
-          border: '1px solid rgba(224, 82, 82, 0.4)',
+          background: 'rgba(205, 32, 44, 0.08)',
+          border: '1px solid rgba(205, 32, 44, 0.4)',
           padding: '14px 18px',
           borderRadius: 7,
           marginBottom: 24,
           color: 'var(--color-red)',
           fontFamily: 'var(--font-body)',
-          fontSize: 13,
+          fontSize: 15,
           display: 'flex',
           alignItems: 'center',
           gap: 10,
         }}>
-          <span style={{ fontSize: 16 }}>⚠️</span>
-          {error}
+                    {error}
         </div>
       )}
 
       {/* ── Quick Demo Scenarios ── */}
       <div style={{ marginBottom: 32 }}>
-        <p className="font-mono text-slate" style={{ fontSize: 12, textTransform: 'uppercase', marginBottom: 12, letterSpacing: '0.05em' }}>
+        <p className="font-mono text-slate" style={{ fontSize: 14, marginBottom: 12 }}>
           Quick Demo Scenarios
         </p>
         <button
@@ -160,7 +157,7 @@ export default function NewCase({ onCancel, onSuccess }: Props) {
             borderRadius: 7,
             color: 'var(--color-white)',
             fontFamily: 'var(--font-mono)',
-            fontSize: 12,
+            fontSize: 14,
             cursor: 'pointer',
             display: 'flex',
             alignItems: 'center',
@@ -168,7 +165,7 @@ export default function NewCase({ onCancel, onSuccess }: Props) {
             transition: 'background 0.15s ease, border-color 0.15s ease',
           }}
           onMouseEnter={(e) => {
-            (e.currentTarget as HTMLButtonElement).style.background = '#1E2D45'
+            (e.currentTarget as HTMLButtonElement).style.background = '#7f98a6'
           }}
           onMouseLeave={(e) => {
             (e.currentTarget as HTMLButtonElement).style.background = 'var(--color-ink-mid)'
@@ -180,7 +177,7 @@ export default function NewCase({ onCancel, onSuccess }: Props) {
       </div>
 
       {/* ── Manual Case Entry ── */}
-      <p className="font-mono text-slate" style={{ fontSize: 12, textTransform: 'uppercase', marginBottom: 12, letterSpacing: '0.05em' }}>
+      <p className="font-mono text-slate" style={{ fontSize: 14, marginBottom: 12 }}>
         Manual Case Entry
       </p>
       <form onSubmit={handleSubmit} className="card" style={{ padding: '32px 36px', display: 'flex', flexDirection: 'column', gap: 24 }}>
@@ -207,7 +204,7 @@ export default function NewCase({ onCancel, onSuccess }: Props) {
           />
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 24 }}>
           <div>
             <label style={labelStyle}>Dispute Reason</label>
             <select
@@ -234,7 +231,7 @@ export default function NewCase({ onCancel, onSuccess }: Props) {
               disabled={isDemoAmount}
             />
             {isDemoAmount && (
-              <div className="font-body text-slate-light" style={{ fontSize: 11, marginTop: 4, color: 'var(--color-teal)' }}>
+              <div className="font-body text-slate-light" style={{ fontSize: 14, marginTop: 4, color: 'var(--color-teal)' }}>
                 Demo transaction — amount loaded from transaction evidence.
               </div>
             )}
@@ -253,7 +250,7 @@ export default function NewCase({ onCancel, onSuccess }: Props) {
         </div>
 
         <div style={{ marginTop: 8, padding: '16px 20px', background: 'var(--color-ink-light)', borderRadius: 6, borderLeft: '4px solid var(--color-teal)' }}>
-          <p className="font-body text-slate-light" style={{ fontSize: 13, margin: 0, lineHeight: 1.5 }}>
+          <p className="font-body text-slate-light" style={{ fontSize: 15, margin: 0, lineHeight: 1.5 }}>
             Case submission starts the investigation. Evidence (payment records, OTP, delivery confirmation, merchant communication) is retrieved and verified — the system does not automatically trust the customer claim as written.
           </p>
         </div>
@@ -271,9 +268,7 @@ export default function NewCase({ onCancel, onSuccess }: Props) {
               borderRadius: 7,
               cursor: loading ? 'not-allowed' : 'pointer',
               fontFamily: 'var(--font-mono)',
-              fontSize: 12,
-              textTransform: 'uppercase',
-              letterSpacing: '0.07em',
+              fontSize: 14,
               fontWeight: 600,
               transition: 'color 0.15s ease, border-color 0.15s ease',
             }}
@@ -296,16 +291,14 @@ export default function NewCase({ onCancel, onSuccess }: Props) {
             style={{
               background: loading ? 'var(--color-teal-dim)' : 'var(--color-teal)',
               border: 'none',
-              color: '#0B1120',
+              color: '#ffffff',
               padding: '10px 28px',
               borderRadius: 7,
               cursor: loading ? 'not-allowed' : 'pointer',
               fontFamily: 'var(--font-mono)',
-              fontSize: 12,
+              fontSize: 14,
               fontWeight: 700,
-              textTransform: 'uppercase',
-              letterSpacing: '0.07em',
-              boxShadow: loading ? 'none' : '0 2px 8px rgba(54,198,174,0.3)',
+              boxShadow: loading ? 'none' : '0 2px 8px rgba(36, 72, 214,0.3)',
               transition: 'background 0.15s ease, box-shadow 0.15s ease',
             }}
             onMouseEnter={(e) => {

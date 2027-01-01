@@ -46,15 +46,13 @@ export default function App() {
                   borderRadius: 6,
                   border: 'none',
                   background: 'var(--color-teal)',
-                  color: '#0B1120',
+                  color: '#ffffff',
                   fontFamily: 'var(--font-mono)',
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: 700,
-                  letterSpacing: '0.07em',
-                  textTransform: 'uppercase',
                   cursor: 'pointer',
                   transition: 'background 0.15s ease, transform 0.1s ease',
-                  boxShadow: '0 2px 8px rgba(54,198,174,0.3)',
+                  boxShadow: '0 2px 8px rgba(36, 72, 214,0.3)',
                 }
               : {
                   padding: '8px 18px',
@@ -63,10 +61,8 @@ export default function App() {
                   background: 'var(--color-ink-mid)',
                   color: 'var(--color-slate-light)',
                   fontFamily: 'var(--font-mono)',
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: 600,
-                  letterSpacing: '0.07em',
-                  textTransform: 'uppercase',
                   cursor: 'pointer',
                   transition: 'background 0.15s ease',
                 }
@@ -76,7 +72,7 @@ export default function App() {
             if (view.type === 'dashboard') {
               btn.style.background = 'var(--color-teal-dim)'
             } else {
-              btn.style.background = '#1E2D45'
+              btn.style.background = '#7f98a6'
               btn.style.color = 'var(--color-white)'
             }
           }}

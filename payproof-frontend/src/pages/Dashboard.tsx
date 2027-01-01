@@ -5,6 +5,7 @@ import type { Case } from '../types'
 import { matchesFilter, type FilterValue } from '../caseFilter'
 import CaseCard from '../components/CaseCard'
 import CaseFlow from '../components/CaseFlow'
+import EvidenceDesk from '../components/EvidenceDesk'
 import FilterPills from '../components/FilterPills'
 import SummaryStrip from '../components/SummaryStrip'
 
@@ -45,37 +46,10 @@ export default function Dashboard({ onSelectCase }: Props) {
   const filtered = cases.filter((c) => matchesFilter(c, filter))
 
   return (
+    <>
+    <EvidenceDesk />
     <main style={{ maxWidth: 1200, margin: "0 auto", padding: "32px 24px" }}>
-      {/* Page heading */}
-      <div style={{ marginBottom: 32 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
-          <div style={{ width: 3, height: 20, background: "var(--color-teal)", borderRadius: 2, flexShrink: 0 }} />
-          <span
-            className="font-mono"
-            style={{
-              fontSize: 11,
-              fontWeight: 600,
-              letterSpacing: "0.14em",
-              textTransform: "uppercase",
-              color: "var(--color-teal)",
-            }}
-          >
-            Case Registry
-          </span>
-        </div>
-        <h1
-          className="font-body"
-          style={{
-            fontSize: 30,
-            fontWeight: 700,
-            color: "var(--color-white)",
-            lineHeight: 1.15,
-            letterSpacing: "-0.01em",
-          }}
-        >
-          Dispute Cases
-        </h1>
-      </div>
+      <h2 style={{ fontSize: 30, fontWeight: 800, marginBottom: 20 }}>Dispute cases</h2>
 
       {/* Summary strip */}
       <SummaryStrip cases={cases} />
@@ -97,7 +71,7 @@ export default function Dashboard({ onSelectCase }: Props) {
       >
         <span
           className="font-mono"
-          style={{ fontSize: 11, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--color-slate)" }}
+          style={{ fontSize: 14, color: "var(--color-slate)" }}
         >
           {filtered.length} case{filtered.length !== 1 ? "s" : ""}
         </span>
@@ -121,8 +95,8 @@ export default function Dashboard({ onSelectCase }: Props) {
                 animation: "kpi-pulse 1.2s ease-in-out infinite",
               }}
             />
-            <span className="font-mono" style={{ fontSize: 11, letterSpacing: "0.08em", color: "var(--color-slate)" }}>
-              WAKING BACKEND...
+            <span className="font-mono" style={{ fontSize: 14, color: "var(--color-slate)" }}>
+              Waking the server
             </span>
           </div>
         </div>
@@ -136,19 +110,19 @@ export default function Dashboard({ onSelectCase }: Props) {
             padding: "20px 24px",
             marginBottom: 16,
             borderLeft: "3px solid var(--color-red)",
-            background: "rgba(224, 82, 82, 0.05)",
+            background: "rgba(205, 32, 44, 0.05)",
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
-            <span style={{ fontSize: 16 }}>⚠️</span>
-            <span className="font-mono" style={{ fontSize: 13, color: "var(--color-red)", fontWeight: 600 }}>
-              Backend Unreachable
+            
+            <span className="font-mono" style={{ fontSize: 15, color: "var(--color-red)", fontWeight: 600 }}>
+              The server is not answering
             </span>
           </div>
-          <span className="font-body" style={{ fontSize: 13, color: "var(--color-slate-light)" }}>
+          <span className="font-body" style={{ fontSize: 15, color: "var(--color-slate-light)" }}>
             {error}
           </span>
-          <div className="font-body" style={{ fontSize: 13, marginTop: 8, color: "var(--color-slate)" }}>
+          <div className="font-body" style={{ fontSize: 15, marginTop: 8, color: "var(--color-slate)" }}>
             {import.meta.env.DEV
               ? "Start the backend with: uvicorn app.main:app --reload"
               : "The demo server may be waking up, which can take about a minute. This page retries by itself."}
@@ -159,9 +133,8 @@ export default function Dashboard({ onSelectCase }: Props) {
       {/* Empty state */}
       {!loading && !error && filtered.length === 0 && (
         <div style={{ textAlign: "center", padding: "72px 0", color: "var(--color-slate)" }}>
-          <div style={{ fontSize: 40, marginBottom: 16, opacity: 0.2, lineHeight: 1 }}>&#9878;</div>
-          <div className="font-mono" style={{ fontSize: 13, letterSpacing: "0.08em", marginBottom: 8, color: "var(--color-slate)" }}>
-            NO CASES FOUND
+                    <div className="font-mono" style={{ fontSize: 15, marginBottom: 8, color: "var(--color-slate)" }}>
+            No cases found
           </div>
           <p className="font-body" style={{ fontSize: 14, color: "var(--color-slate)", maxWidth: 320, margin: "0 auto", lineHeight: 1.6 }}>
             {filter === "all"
@@ -203,8 +176,8 @@ export default function Dashboard({ onSelectCase }: Props) {
               display: "inline-block",
             }}
           />
-          <span className="font-mono" style={{ fontSize: 10, letterSpacing: "0.08em", color: "var(--color-slate)" }}>
-            LIVE · refreshes every 8s
+          <span className="font-mono" style={{ fontSize: 14, color: "var(--color-slate)" }}>
+            Updates every 8 seconds
           </span>
         </motion.div>
       )}
@@ -227,14 +200,13 @@ export default function Dashboard({ onSelectCase }: Props) {
           }}
           className="font-mono"
           style={{
-            fontSize: 11,
+            fontSize: 14,
             background: "transparent",
             border: "1px solid var(--color-ink-border)",
             color: "var(--color-slate)",
             padding: "6px 14px",
             borderRadius: 5,
             cursor: "pointer",
-            letterSpacing: "0.06em",
           }}
           onMouseEnter={(e) => {
             (e.currentTarget as HTMLButtonElement).style.borderColor = "var(--color-red)"
@@ -245,11 +217,12 @@ export default function Dashboard({ onSelectCase }: Props) {
             ;(e.currentTarget as HTMLButtonElement).style.color = "var(--color-slate)"
           }}
         >
-          RESET DEMO CASES
+          Delete demo cases
         </button>
       </div>
       )}
     </main>
+    </>
   )
 }
 
@@ -264,7 +237,7 @@ function CaseCardSkeleton({ index }: { index: number }) {
       style={{
         padding: "16px 20px",
         marginBottom: 8,
-        background: "rgba(255, 255, 255, 0.015)",
+        background: "rgba(13, 27, 38, 0.015)",
       }}
     >
       <div>

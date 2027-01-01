@@ -10,7 +10,7 @@ Helps a reviewer decide disputed payments. It collects the evidence for a case, 
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white)
 
 **Live page:** https://payproof-frontend.vercel.app
-The case server was offline when this was last checked, so cases may not load.
+The case server was offline when this was last checked, so cases may not load. If the database stops, the server now stays up and `/health` says so.
 
 Built for the Razorpay AI Buildathon.
 
@@ -77,7 +77,7 @@ With `MOCK_VERIFIER=true`, the default, it runs without an AI key. To use real A
 
 | Variable | Purpose |
 | --- | --- |
-| `DATABASE_URL` | PostgreSQL address. Keep the `postgresql+psycopg://` start |
+| `DATABASE_URL` | PostgreSQL address. Addresses starting `postgres://`, `postgresql://` or `postgresql+psycopg://` all work |
 | `MOCK_VERIFIER` | `true` uses fixed rules instead of AI |
 | `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` | Needed for real AI analysis |
 | `CORS_ORIGINS` | Websites that may call the API |

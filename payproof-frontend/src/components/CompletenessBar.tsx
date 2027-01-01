@@ -91,7 +91,7 @@ export default function CompletenessBar({
         {showLabel && (
           <span
             className="font-mono"
-            style={{ fontSize: 12, color, minWidth: 32, textAlign: 'right' }}
+            style={{ fontSize: 14, color, minWidth: 32, textAlign: 'right' }}
           >
             {count} / 4 categories available
           </span>
@@ -101,25 +101,25 @@ export default function CompletenessBar({
       {showChecklist && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
           <div>
-            <h4 className="font-mono text-slate" style={{ fontSize: 11, textTransform: 'uppercase', marginBottom: 8 }}>Available</h4>
+            <h4 className="font-mono text-slate" style={{ fontSize: 14, marginBottom: 8 }}>Available</h4>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, gap: 4, display: 'flex', flexDirection: 'column' }}>
               {available.map(item => (
-                <li key={item.id} className="font-body text-slate" style={{ fontSize: 13, display: 'flex', alignItems: 'center', gap: 6 }}>
+                <li key={item.id} className="font-body text-slate" style={{ fontSize: 15, display: 'flex', alignItems: 'center', gap: 6 }}>
                   <span style={{ color: 'var(--color-teal)' }}>✓</span> {item.label}
                 </li>
               ))}
-              {available.length === 0 && <li className="font-body text-slate-light" style={{ fontSize: 13, fontStyle: 'italic' }}>None</li>}
+              {available.length === 0 && <li className="font-body text-slate-light" style={{ fontSize: 15, fontStyle: 'italic' }}>None</li>}
             </ul>
           </div>
           <div>
-            <h4 className="font-mono text-slate" style={{ fontSize: 11, textTransform: 'uppercase', marginBottom: 8 }}>Missing</h4>
+            <h4 className="font-mono text-slate" style={{ fontSize: 14, marginBottom: 8 }}>Missing</h4>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, gap: 4, display: 'flex', flexDirection: 'column' }}>
               {missing.map(item => (
-                <li key={item.id} className="font-body text-slate" style={{ fontSize: 13, display: 'flex', alignItems: 'center', gap: 6 }}>
+                <li key={item.id} className="font-body text-slate" style={{ fontSize: 15, display: 'flex', alignItems: 'center', gap: 6 }}>
                   <span style={{ color: 'var(--color-red)' }}>✗</span> {item.label}
                 </li>
               ))}
-              {missing.length === 0 && <li className="font-body text-slate-light" style={{ fontSize: 13, fontStyle: 'italic' }}>None</li>}
+              {missing.length === 0 && <li className="font-body text-slate-light" style={{ fontSize: 15, fontStyle: 'italic' }}>None</li>}
             </ul>
           </div>
         </div>

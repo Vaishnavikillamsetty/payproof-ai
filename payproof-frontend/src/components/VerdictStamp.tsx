@@ -56,8 +56,6 @@ export default function VerdictStamp({ status, confidence, size = 'large' }: Pro
         fontFamily: 'var(--font-mono)',
         fontSize: fontSize,
         fontWeight: 700,
-        letterSpacing: '0.05em',
-        textTransform: 'uppercase',
         opacity: 0.9,
         whiteSpace: 'nowrap',
       }}

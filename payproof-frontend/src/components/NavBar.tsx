@@ -18,7 +18,7 @@ export default function NavBar({ children, onNavMetrics }: Props) {
         position: 'sticky',
         top: 0,
         zIndex: 50,
-        boxShadow: '0 1px 0 rgba(0,0,0,0.3), 0 2px 8px rgba(0,0,0,0.2)',
+        boxShadow: 'none',
       }}
     >
       <div
@@ -34,40 +34,18 @@ export default function NavBar({ children, onNavMetrics }: Props) {
       >
         {/* Wordmark */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-          {/* Brand dot accent */}
-          <div
-            style={{
-              width: 8,
-              height: 8,
-              borderRadius: '50%',
-              background: 'var(--color-teal)',
-              boxShadow: '0 0 8px rgba(54, 198, 174, 0.5)',
-              flexShrink: 0,
-            }}
-          />
+          <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M3 1h28v31l-4.700-3.500L21.700 32 17 28.500 12.300 32l-4.600-3.500L3 32z" fill="#2448d6" /><path d="M10 14.500l5 5 9-10" fill="none" stroke="#fff" strokeWidth="3.500" strokeLinecap="round" strokeLinejoin="round" /></svg>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
             <span
-              className="font-mono"
+              className="font-body"
               style={{
-                fontSize: 15,
+                fontSize: 21,
                 fontWeight: 700,
-                letterSpacing: '0.1em',
                 color: 'var(--color-white)',
-                textTransform: 'uppercase',
               }}
             >
               PayProof{' '}
               <span style={{ color: 'var(--color-teal)' }}>AI</span>
-            </span>
-            <span
-              className="font-body hidden sm:inline"
-              style={{
-                fontSize: 12,
-                color: 'var(--color-slate)',
-                letterSpacing: '0.03em',
-              }}
-            >
-              Evidence-First Dispute Defense
             </span>
           </div>
         </div>
@@ -104,9 +82,7 @@ function NavTextButton({ onClick, label }: { onClick: () => void; label: string 
         background: 'transparent',
         border: 'none',
         cursor: 'pointer',
-        fontSize: 12,
-        letterSpacing: '0.07em',
-        textTransform: 'uppercase',
+        fontSize: 14,
         fontWeight: 600,
         color: 'var(--color-slate)',
         padding: '6px 12px',

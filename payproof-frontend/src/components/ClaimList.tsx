@@ -34,11 +34,11 @@ function ClaimRow({ claim, audit }: { claim: Claim, audit: AuditEntry[] }) {
 
   const isMock = audit.some(a => a.step === 'mock_investigation_mode')
   
-  let sourceText = '🤖 AI ANALYSIS'
+  let sourceText = 'AI analysis'
   if (isMock) {
-    if (claim.verdict === 'contradicted') sourceText = '◐ MERCHANT EVIDENCE'
-    else if (claim.verdict === 'supported') sourceText = '✓ VERIFIED SOURCE'
-    else sourceText = '🤖 AI ANALYSIS'
+    if (claim.verdict === 'contradicted') sourceText = 'Merchant evidence'
+    else if (claim.verdict === 'supported') sourceText = 'Verified source'
+    else sourceText = 'AI analysis'
   }
 
   const verdictLabel = claim.verdict ? claim.verdict.toUpperCase() : 'PENDING'
@@ -57,7 +57,7 @@ function ClaimRow({ claim, audit }: { claim: Claim, audit: AuditEntry[] }) {
         style={{
           width: '100%',
           display: 'grid',
-          gridTemplateColumns: '1fr auto',
+          gridTemplateColumns: 'minmax(0, 1fr) auto',
           gap: 12,
           padding: '16px 20px',
           alignItems: 'center',
@@ -70,13 +70,13 @@ function ClaimRow({ claim, audit }: { claim: Claim, audit: AuditEntry[] }) {
           transition: 'background 0.15s ease',
         }}
       >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <span className="font-mono text-slate" style={{ fontSize: 11, letterSpacing: '0.05em' }}>CUSTOMER CLAIM</span>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 6, overflowWrap: 'anywhere' }}>
+          <span className="font-mono text-slate" style={{ fontSize: 14 }}>Customer claim</span>
           <span className="font-body" style={{ fontSize: 14 }}>"{claim.claim_text}"</span>
         </div>
         <div style={{ textAlign: 'right', display: 'flex', flexDirection: 'column', gap: 6, alignItems: 'flex-end' }}>
-           <span className="font-mono text-slate" style={{ fontSize: 11, letterSpacing: '0.05em' }}>STATUS</span>
-           <span className="badge" style={{ background: `color-mix(in srgb, ${color} 15%, transparent)`, color: color, fontSize: 12, fontWeight: 600 }}>
+           <span className="font-mono text-slate" style={{ fontSize: 14 }}>Status</span>
+           <span className="badge" style={{ background: `color-mix(in srgb, ${color} 15%, transparent)`, color: color, fontSize: 14, fontWeight: 600 }}>
              {formattedVerdict}
            </span>
         </div>
@@ -85,14 +85,14 @@ function ClaimRow({ claim, audit }: { claim: Claim, audit: AuditEntry[] }) {
       {expanded && (
         <div style={{ padding: '20px', background: 'var(--color-ink-light)', display: 'flex', flexDirection: 'column', gap: 16 }}>
           {claim.verdict === 'contradicted' && (
-            <div style={{ padding: '12px 16px', background: 'rgba(214, 72, 60, 0.1)', borderLeft: '3px solid var(--color-red)' }}>
-              <div className="font-mono" style={{ color: 'var(--color-red)', fontSize: 11, marginBottom: 4 }}>⚠ HUMAN REVIEW REQUIRED</div>
-              <div className="font-body text-white" style={{ fontSize: 13 }}>System detected a contradiction. Auto-resolution disabled.</div>
+            <div style={{ padding: '12px 16px', background: 'rgba(205, 32, 44, 0.1)', borderLeft: '3px solid var(--color-red)' }}>
+              <div className="font-mono" style={{ color: 'var(--color-red)', fontSize: 14, marginBottom: 4 }}>Human review required</div>
+              <div className="font-body text-white" style={{ fontSize: 15 }}>System detected a contradiction. Auto-resolution disabled.</div>
             </div>
           )}
           
           <div>
-            <span className="font-mono text-slate" style={{ fontSize: 11, letterSpacing: '0.05em', display: 'block', marginBottom: 4 }}>EVIDENCE</span>
+            <span className="font-mono text-slate" style={{ fontSize: 14, display: 'block', marginBottom: 4 }}>Evidence</span>
             <div className="font-body text-white" style={{ fontSize: 14 }}>
               {reasoning ? reasoning : (
                  claim.verdict === 'contradicted' ? 'Evidence found that directly contradicts the customer claim.' :
@@ -104,12 +104,12 @@ function ClaimRow({ claim, audit }: { claim: Claim, audit: AuditEntry[] }) {
           
           <div style={{ display: 'flex', gap: 32 }}>
             <div>
-              <span className="font-mono text-slate" style={{ fontSize: 11, letterSpacing: '0.05em', display: 'block', marginBottom: 4 }}>SOURCE</span>
-              <div className="font-mono text-white" style={{ fontSize: 12 }}>{sourceText}</div>
+              <span className="font-mono text-slate" style={{ fontSize: 14, display: 'block', marginBottom: 4 }}>Source</span>
+              <div className="font-mono text-white" style={{ fontSize: 14 }}>{sourceText}</div>
             </div>
             <div>
-              <span className="font-mono text-slate" style={{ fontSize: 11, letterSpacing: '0.05em', display: 'block', marginBottom: 4 }}>CONFIDENCE</span>
-              <div className="font-mono text-white" style={{ fontSize: 12 }}>{pct}</div>
+              <span className="font-mono text-slate" style={{ fontSize: 14, display: 'block', marginBottom: 4 }}>Confidence</span>
+              <div className="font-mono text-white" style={{ fontSize: 14 }}>{pct}</div>
             </div>
           </div>
         </div>

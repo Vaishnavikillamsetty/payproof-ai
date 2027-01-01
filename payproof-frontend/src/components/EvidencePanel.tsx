@@ -11,25 +11,25 @@ interface Props {
 const CATEGORY_CONFIG: Record<string, { label: string; icon: string; description: string; color: string }> = {
   transaction: {
     label: 'TRANSACTION EVIDENCE',
-    icon: '💳',
+    icon: 'M2 6h20v13H2zM2 10h20M5 15h5',
     description: 'Payment gateway captures, amounts, timestamps, and refund records.',
     color: 'var(--color-teal)',
   },
   customer: {
     label: 'CUSTOMER EVIDENCE',
-    icon: '👤',
+    icon: 'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-5 3-7 8-7s8 2 8 7',
     description: 'Customer communications, support transcripts, and authentication/OTP logs.',
     color: 'var(--color-amber)',
   },
   delivery: {
     label: 'DELIVERY / FULFILMENT EVIDENCE',
-    icon: '📦',
+    icon: 'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10',
     description: 'Carrier tracking, proof of delivery, signatures, and fulfilment records.',
-    color: '#4DA8DA',
+    color: '#0b6c8c',
   },
   merchant: {
     label: 'MERCHANT EVIDENCE',
-    icon: '🏢',
+    icon: 'M4 21V9l2-5h12l2 5v12zM4 9h16M9 21v-7h6v7',
     description: 'Refund policy terms, merchant notes, receipts, and order invoices.',
     color: 'var(--color-slate-light)',
   },
@@ -87,27 +87,26 @@ export default function EvidencePanel({ evidenceList, onUploadClick }: Props) {
                   className="font-mono"
                   style={{
                     margin: 0,
-                    fontSize: 13,
+                    fontSize: 15,
                     color: config.color,
                     display: 'flex',
                     alignItems: 'center',
                     gap: 8,
-                    letterSpacing: '0.04em',
                   }}
                 >
-                  <span>{config.icon}</span> {config.label} ({items.length})
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={config.icon} /></svg> {config.label} ({items.length})
                 </h3>
-                <p className="font-body" style={{ margin: '4px 0 0 0', fontSize: 12, color: 'rgba(255,255,255,0.7)' }}>
+                <p className="font-body" style={{ margin: '4px 0 0 0', fontSize: 14, color: 'var(--color-slate-light)' }}>
                   {config.description}
                 </p>
               </div>
               <span
                 className="font-mono"
                 style={{
-                  fontSize: 11,
+                  fontSize: 14,
                   padding: '2px 8px',
                   borderRadius: 3,
-                  background: hasItems ? 'rgba(63, 167, 150, 0.2)' : 'rgba(91, 107, 124, 0.2)',
+                  background: hasItems ? 'rgba(36, 72, 214, 0.2)' : 'rgba(91, 107, 124, 0.2)',
                   color: hasItems ? 'var(--color-teal)' : 'var(--color-slate)',
                 }}
               >
@@ -118,7 +117,7 @@ export default function EvidencePanel({ evidenceList, onUploadClick }: Props) {
             <div style={{ padding: '0 20px' }}>
               {items.length === 0 ? (
                 <div style={{ padding: '20px 0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <p className="font-body text-slate" style={{ fontStyle: 'italic', fontSize: 13, margin: 0 }}>
+                  <p className="font-body text-slate" style={{ fontStyle: 'italic', fontSize: 15, margin: 0 }}>
                     No {config.label.toLowerCase()} uploaded or collected.
                   </p>
                   {onUploadClick && (
@@ -131,7 +130,7 @@ export default function EvidencePanel({ evidenceList, onUploadClick }: Props) {
                         color: 'var(--color-slate-light)',
                         padding: '4px 10px',
                         borderRadius: 4,
-                        fontSize: 11,
+                        fontSize: 14,
                         fontFamily: 'var(--font-mono)',
                         cursor: 'pointer',
                       }}
@@ -178,9 +177,9 @@ function EvidenceItem({
 
   return (
     <div style={{ padding: '16px 0', borderBottom: '1px solid var(--color-ink-border)' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <span className="font-mono" style={{ fontSize: 13, color: 'var(--color-white)', fontWeight: 600 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 8 }}>
+        <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 10, overflowWrap: 'anywhere' }}>
+          <span className="font-mono" style={{ fontSize: 15, color: 'var(--color-white)', fontWeight: 600 }}>
             {e.filename || e.evidence_type.replace(/_/g, ' ').toUpperCase()}
           </span>
           <span
@@ -189,11 +188,11 @@ function EvidenceItem({
               background: `color-mix(in srgb, ${verificationColor} 15%, transparent)`,
               color: verificationColor,
               border: `1px solid ${verificationColor}`,
-              fontSize: 10,
+              fontSize: 14,
               padding: '1px 6px',
             }}
           >
-            {verification}
+            {verification.toLowerCase()}
           </span>
           {isDemo && (
             <span
@@ -202,15 +201,15 @@ function EvidenceItem({
                 background: 'var(--color-ink-light)',
                 color: 'var(--color-slate-light)',
                 border: '1px solid var(--color-ink-border)',
-                fontSize: 10,
+                fontSize: 14,
               }}
             >
-              DEMO
+              Demo
             </span>
           )}
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <span className="font-mono text-slate" style={{ fontSize: 11 }}>
+          <span className="font-mono text-slate" style={{ fontSize: 14 }}>
             {formatDate(e.collected_at)}
           </span>
           <button
@@ -221,7 +220,7 @@ function EvidenceItem({
               border: 'none',
               color: 'var(--color-teal)',
               fontFamily: 'var(--font-mono)',
-              fontSize: 11,
+              fontSize: 14,
               cursor: 'pointer',
               textDecoration: 'underline',
             }}
@@ -232,7 +231,7 @@ function EvidenceItem({
       </div>
 
       {e.description && (
-        <p className="font-body text-slate-light" style={{ fontSize: 13, margin: '0 0 10px 0' }}>
+        <p className="font-body text-slate-light" style={{ fontSize: 15, margin: '0 0 10px 0' }}>
           {e.description}
         </p>
       )}
@@ -251,7 +250,7 @@ function EvidenceItem({
             className="font-mono"
             style={{
               margin: 0,
-              fontSize: 11,
+              fontSize: 14,
               color: 'var(--color-slate-light)',
               overflowX: 'auto',
               maxHeight: 220,

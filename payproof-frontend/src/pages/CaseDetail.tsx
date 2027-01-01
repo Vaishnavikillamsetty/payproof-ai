@@ -23,7 +23,7 @@ interface Props {
 }
 
 function formatDisputeReason(reason: string) {
-  return reason.replace(/_/g, ' ').replace(/ \w/g, (c) => c.toUpperCase())
+  return reason.replace(/_/g, ' ').replace(/^\w| \w/g, (c) => c.toUpperCase())
 }
 
 function DataSourceBadge({ fromWebhook, isDemo, txn }: { fromWebhook: boolean; isDemo: boolean; txn: string }) {
@@ -53,7 +53,7 @@ function DataSourceBadge({ fromWebhook, isDemo, txn }: { fromWebhook: boolean; i
           border: '1px solid var(--color-ink-border)',
         }}
       >
-        DEMO DATA
+        Demo data
       </span>
     )
   }
@@ -62,12 +62,12 @@ function DataSourceBadge({ fromWebhook, isDemo, txn }: { fromWebhook: boolean; i
       <span
         className="badge font-mono"
         style={{
-          background: 'rgba(54, 198, 174, 0.12)',
+          background: 'rgba(36, 72, 214, 0.12)',
           color: 'var(--color-teal)',
-          border: '1px solid rgba(54, 198, 174, 0.3)',
+          border: '1px solid rgba(36, 72, 214, 0.3)',
         }}
       >
-        LIVE WEBHOOK
+        Live webhook
       </span>
     )
   }
@@ -80,7 +80,7 @@ function DataSourceBadge({ fromWebhook, isDemo, txn }: { fromWebhook: boolean; i
         border: '1px solid var(--color-ink-border)',
       }}
     >
-      MANUAL ENTRY
+      Manual entry
     </span>
   )
 }
@@ -113,10 +113,8 @@ function SectionHeader({
           <h2
             className="font-mono text-white"
             style={{
-              fontSize: 13,
+              fontSize: 15,
               fontWeight: 700,
-              letterSpacing: '0.08em',
-              textTransform: 'uppercase',
               margin: 0,
             }}
           >
@@ -126,11 +124,11 @@ function SectionHeader({
             <span
               className="badge"
               style={{
-                fontSize: 10,
+                fontSize: 14,
                 padding: '2px 7px',
-                background: 'rgba(240, 168, 48, 0.12)',
+                background: 'rgba(168, 84, 0, 0.12)',
                 color: 'var(--color-amber)',
-                border: '1px solid rgba(240, 168, 48, 0.25)',
+                border: '1px solid rgba(168, 84, 0, 0.25)',
               }}
             >
               {badge}
@@ -138,7 +136,7 @@ function SectionHeader({
           )}
         </div>
         {subtitle && (
-          <p className="font-body text-slate" style={{ fontSize: 12, margin: '4px 0 0 11px' }}>
+          <p className="font-body text-slate" style={{ fontSize: 14, margin: '4px 0 0 11px' }}>
             {subtitle}
           </p>
         )}
@@ -232,10 +230,10 @@ export default function CaseDetail({ caseId, onBack }: Props) {
             margin: '0 auto 16px',
           }}
         />
-        <div className="font-mono text-white" style={{ fontSize: 13, letterSpacing: '0.06em' }}>
+        <div className="font-mono text-white" style={{ fontSize: 15 }}>
           LOADING INVESTIGATION WORKSPACE...
         </div>
-        <div className="font-body text-slate" style={{ fontSize: 12, marginTop: 4 }}>
+        <div className="font-body text-slate" style={{ fontSize: 14, marginTop: 4 }}>
           Retrieving dispute record, evidence graph, and audit trail
         </div>
       </div>
@@ -251,11 +249,11 @@ export default function CaseDetail({ caseId, onBack }: Props) {
             padding: 32,
             textAlign: 'center',
             borderLeft: '4px solid var(--color-red)',
-            background: 'rgba(224, 82, 82, 0.05)',
+            background: 'rgba(205, 32, 44, 0.05)',
           }}
         >
           <div className="font-mono text-red" style={{ fontSize: 14, fontWeight: 700, marginBottom: 8 }}>
-            UNABLE TO LOAD CASE FILE
+            Unable to load case file
           </div>
           <p className="font-body text-slate-light" style={{ fontSize: 14, marginBottom: 20 }}>
             {error || 'Case not found'}
@@ -270,7 +268,7 @@ export default function CaseDetail({ caseId, onBack }: Props) {
               padding: '9px 20px',
               borderRadius: 6,
               fontFamily: 'var(--font-mono)',
-              fontSize: 12,
+              fontSize: 14,
               fontWeight: 600,
             }}
           >
@@ -427,9 +425,8 @@ export default function CaseDetail({ caseId, onBack }: Props) {
               color: 'var(--color-slate-light)',
               cursor: 'pointer',
               fontFamily: 'var(--font-mono)',
-              fontSize: 12,
+              fontSize: 14,
               fontWeight: 600,
-              letterSpacing: '0.04em',
               display: 'inline-flex',
               alignItems: 'center',
               gap: 6,
@@ -452,12 +449,10 @@ export default function CaseDetail({ caseId, onBack }: Props) {
             <span
               className="font-mono"
               style={{
-                fontSize: 11,
+                fontSize: 14,
                 fontWeight: 600,
                 padding: '3px 10px',
                 borderRadius: 5,
-                letterSpacing: '0.06em',
-                textTransform: 'uppercase',
                 background: `color-mix(in srgb, ${theme.dot} 14%, transparent)`,
                 color: theme.dot,
                 border: `1px solid color-mix(in srgb, ${theme.dot} 30%, transparent)`,
@@ -469,12 +464,12 @@ export default function CaseDetail({ caseId, onBack }: Props) {
               <span
                 className="badge"
                 style={{
-                  background: 'rgba(224, 82, 82, 0.15)',
+                  background: 'rgba(205, 32, 44, 0.15)',
                   color: 'var(--color-red)',
-                  border: '1px solid rgba(224, 82, 82, 0.35)',
+                  border: '1px solid rgba(205, 32, 44, 0.35)',
                 }}
               >
-                ⚠ CONTRADICTION DETECTED
+                Contradiction detected
               </span>
             )}
           </div>
@@ -485,10 +480,10 @@ export default function CaseDetail({ caseId, onBack }: Props) {
           className="card"
           style={{
             padding: '24px 28px',
-            background: 'linear-gradient(180deg, #141E2D 0%, #0F1624 100%)',
+            background: 'var(--color-ink-light)',
             border: '1px solid var(--color-ink-border)',
             borderRadius: 10,
-            boxShadow: '0 4px 16px rgba(0, 0, 0, 0.35)',
+            boxShadow: 'none',
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 20 }}>
@@ -497,21 +492,20 @@ export default function CaseDetail({ caseId, onBack }: Props) {
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6, flexWrap: 'wrap' }}>
                 <span
                   className="font-mono text-slate"
-                  style={{ fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', fontWeight: 600 }}
+                  style={{ fontSize: 14, fontWeight: 600 }}
                 >
                   Case File
                 </span>
                 <span
                   className="font-mono"
                   style={{
-                    fontSize: 13,
+                    fontSize: 15,
                     fontWeight: 700,
                     color: 'var(--color-teal)',
-                    background: 'rgba(54, 198, 174, 0.08)',
+                    background: 'rgba(36, 72, 214, 0.08)',
                     padding: '2px 8px',
                     borderRadius: 5,
-                    border: '1px solid rgba(54, 198, 174, 0.25)',
-                    letterSpacing: '0.04em',
+                    border: '1px solid rgba(36, 72, 214, 0.25)',
                   }}
                 >
                   {c.transaction_id}
@@ -531,9 +525,9 @@ export default function CaseDetail({ caseId, onBack }: Props) {
                 {formatDisputeReason(c.dispute_reason)}
               </h1>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', fontSize: 13 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', fontSize: 15 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <span className="font-mono text-slate" style={{ textTransform: 'uppercase', fontSize: 11 }}>
+                  <span className="font-mono text-slate" style={{ fontSize: 14 }}>
                     Merchant:
                   </span>
                   <span className="font-mono text-white" style={{ fontWeight: 600 }}>
@@ -542,7 +536,7 @@ export default function CaseDetail({ caseId, onBack }: Props) {
                 </div>
                 <span style={{ color: 'var(--color-ink-border)' }}>•</span>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <span className="font-mono text-slate" style={{ textTransform: 'uppercase', fontSize: 11 }}>
+                  <span className="font-mono text-slate" style={{ fontSize: 14 }}>
                     Dispute Filed:
                   </span>
                   <span className="font-mono text-slate-light">{formatDate(c.created_at)}</span>
@@ -551,7 +545,7 @@ export default function CaseDetail({ caseId, onBack }: Props) {
                   <>
                     <span style={{ color: 'var(--color-ink-border)' }}>•</span>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                      <span className="font-mono text-slate" style={{ textTransform: 'uppercase', fontSize: 11 }}>
+                      <span className="font-mono text-slate" style={{ fontSize: 14 }}>
                         Decided:
                       </span>
                       <span className="font-mono text-slate-light">{formatDate(c.decision_timestamp)}</span>
@@ -570,12 +564,12 @@ export default function CaseDetail({ caseId, onBack }: Props) {
                 padding: '14px 22px',
                 textAlign: 'right',
                 minWidth: 200,
-                boxShadow: '0 2px 6px rgba(0,0,0,0.2)',
+                boxShadow: 'none',
               }}
             >
               <span
                 className="font-mono text-slate"
-                style={{ fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase', display: 'block', marginBottom: 2 }}
+                style={{ fontSize: 14, display: 'block', marginBottom: 2 }}
               >
                 Dispute Amount
               </span>
@@ -587,7 +581,7 @@ export default function CaseDetail({ caseId, onBack }: Props) {
               </div>
               <span
                 className="font-mono"
-                style={{ fontSize: 11, color: 'var(--color-teal)', fontWeight: 600, marginTop: 4, display: 'block' }}
+                style={{ fontSize: 14, color: 'var(--color-teal)', fontWeight: 600, marginTop: 4, display: 'block' }}
               >
                 {c.currency || 'USD'} Capital Exposure
               </span>
@@ -608,13 +602,13 @@ export default function CaseDetail({ caseId, onBack }: Props) {
           >
             <div
               className="font-mono text-slate"
-              style={{ fontSize: 10, letterSpacing: '0.08em', textTransform: 'uppercase', fontWeight: 600, marginBottom: 4 }}
+              style={{ fontSize: 14, fontWeight: 600, marginBottom: 4 }}
             >
               Customer Claim Statement (Allegation)
             </div>
             <p
               className="font-body text-white"
-              style={{ fontSize: 13, margin: 0, lineHeight: 1.5, opacity: 0.92, fontStyle: 'italic' }}
+              style={{ fontSize: 15, margin: 0, lineHeight: 1.5, opacity: 0.92, fontStyle: 'italic' }}
             >
               "{c.customer_claim}"
             </p>
@@ -641,7 +635,7 @@ export default function CaseDetail({ caseId, onBack }: Props) {
         >
           <span
             className="font-mono text-slate"
-            style={{ fontSize: 10, letterSpacing: '0.08em', textTransform: 'uppercase', display: 'block', marginBottom: 4 }}
+            style={{ fontSize: 14, display: 'block', marginBottom: 4 }}
           >
             AI Recommendation
           </span>
@@ -654,12 +648,11 @@ export default function CaseDetail({ caseId, onBack }: Props) {
               whiteSpace: 'nowrap',
               overflow: 'hidden',
               textOverflow: 'ellipsis',
-              letterSpacing: '0.02em',
             }}
           >
             {recLabel}
           </div>
-          <span className="font-body text-slate-light" style={{ fontSize: 11, marginTop: 4, display: 'block' }}>
+          <span className="font-body text-slate-light" style={{ fontSize: 14, marginTop: 4, display: 'block' }}>
             Advisory Finding
           </span>
         </div>
@@ -668,14 +661,14 @@ export default function CaseDetail({ caseId, onBack }: Props) {
         <div className="card" style={{ padding: '16px 18px', background: 'var(--color-ink-light)' }}>
           <span
             className="font-mono text-slate"
-            style={{ fontSize: 10, letterSpacing: '0.08em', textTransform: 'uppercase', display: 'block', marginBottom: 4 }}
+            style={{ fontSize: 14, display: 'block', marginBottom: 4 }}
           >
             Engine Confidence
           </span>
           <div className="font-mono text-white" style={{ fontSize: 20, fontWeight: 700 }}>
             {confidencePct !== null ? `${confidencePct}%` : '---'}
           </div>
-          <span className="font-body text-slate-light" style={{ fontSize: 11, marginTop: 4, display: 'block' }}>
+          <span className="font-body text-slate-light" style={{ fontSize: 14, marginTop: 4, display: 'block' }}>
             {aiRec?.used_fallback ? 'Deterministic Policy' : 'Evidence-weighted Model'}
           </span>
         </div>
@@ -684,14 +677,14 @@ export default function CaseDetail({ caseId, onBack }: Props) {
         <div className="card" style={{ padding: '16px 18px', background: 'var(--color-ink-light)' }}>
           <span
             className="font-mono text-slate"
-            style={{ fontSize: 10, letterSpacing: '0.08em', textTransform: 'uppercase', display: 'block', marginBottom: 4 }}
+            style={{ fontSize: 14, display: 'block', marginBottom: 4 }}
           >
             Evidence Coverage
           </span>
           <div className="font-mono text-white" style={{ fontSize: 20, fontWeight: 700 }}>
             {c.categories_available ? `${c.categories_available.length} / 4` : '0 / 4'}
           </div>
-          <span className="font-body text-slate-light" style={{ fontSize: 11, marginTop: 4, display: 'block' }}>
+          <span className="font-body text-slate-light" style={{ fontSize: 14, marginTop: 4, display: 'block' }}>
             Canonical Categories
           </span>
         </div>
@@ -700,14 +693,14 @@ export default function CaseDetail({ caseId, onBack }: Props) {
         <div className="card" style={{ padding: '16px 18px', background: 'var(--color-ink-light)' }}>
           <span
             className="font-mono text-slate"
-            style={{ fontSize: 10, letterSpacing: '0.08em', textTransform: 'uppercase', display: 'block', marginBottom: 4 }}
+            style={{ fontSize: 14, display: 'block', marginBottom: 4 }}
           >
             Evidence Strength
           </span>
           <div className="font-mono" style={{ fontSize: 20, fontWeight: 700, color: strengthColor }}>
             {strength}
           </div>
-          <span className="font-body text-slate-light" style={{ fontSize: 11, marginTop: 4, display: 'block' }}>
+          <span className="font-body text-slate-light" style={{ fontSize: 14, marginTop: 4, display: 'block' }}>
             {c.completeness_score != null ? `${Math.round(c.completeness_score)}% Score` : 'Calculated Index'}
           </span>
         </div>
@@ -740,13 +733,13 @@ export default function CaseDetail({ caseId, onBack }: Props) {
               <div>
                 <div
                   className="font-mono text-slate"
-                  style={{ fontSize: 11, letterSpacing: '0.08em', marginBottom: 4, textTransform: 'uppercase' }}
+                  style={{ fontSize: 14, marginBottom: 4 }}
                 >
                   Recommended Action
                 </div>
                 <div
                   className="font-mono"
-                  style={{ fontSize: 24, color: recColor, fontWeight: 700, letterSpacing: '0.02em' }}
+                  style={{ fontSize: 24, color: recColor, fontWeight: 700 }}
                 >
                   {recLabel}
                 </div>
@@ -755,7 +748,7 @@ export default function CaseDetail({ caseId, onBack }: Props) {
               <div style={{ textAlign: 'right' }}>
                 <div
                   className="font-mono text-slate"
-                  style={{ fontSize: 11, letterSpacing: '0.06em', marginBottom: 4, textTransform: 'uppercase' }}
+                  style={{ fontSize: 14, marginBottom: 4 }}
                 >
                   Confidence
                 </div>
@@ -776,9 +769,7 @@ export default function CaseDetail({ caseId, onBack }: Props) {
                 <span
                   className="font-mono text-slate-light"
                   style={{
-                    fontSize: 10,
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.08em',
+                    fontSize: 14,
                     display: 'block',
                     marginBottom: 6,
                     fontWeight: 600,
@@ -786,7 +777,7 @@ export default function CaseDetail({ caseId, onBack }: Props) {
                 >
                   Explanation Summary
                 </span>
-                <p className="font-body text-white" style={{ fontSize: 13, margin: 0, lineHeight: 1.6, opacity: 0.95 }}>
+                <p className="font-body text-white" style={{ fontSize: 15, margin: 0, lineHeight: 1.6, opacity: 0.95 }}>
                   {c.ai_explanation}
                 </p>
               </div>
@@ -797,20 +788,20 @@ export default function CaseDetail({ caseId, onBack }: Props) {
                 style={{
                   marginTop: 18,
                   padding: '12px 16px',
-                  background: 'rgba(224, 82, 82, 0.08)',
+                  background: 'rgba(205, 32, 44, 0.08)',
                   borderRadius: '0 6px 6px 0',
-                  border: '1px solid rgba(224, 82, 82, 0.25)',
+                  border: '1px solid rgba(205, 32, 44, 0.25)',
                   borderLeftWidth: 3,
                   borderLeftColor: 'var(--color-red)',
                 }}
               >
                 <div
                   className="font-mono"
-                  style={{ fontSize: 11, color: 'var(--color-red)', letterSpacing: '0.06em', fontWeight: 700 }}
+                  style={{ fontSize: 14, color: 'var(--color-red)', fontWeight: 700 }}
                 >
-                  SECURITY / EVIDENCE CONFLICT DETECTED
+                  Security / evidence conflict detected
                 </div>
-                <div className="font-body text-slate-light" style={{ fontSize: 12, marginTop: 4, lineHeight: 1.5 }}>
+                <div className="font-body text-slate-light" style={{ fontSize: 14, marginTop: 4, lineHeight: 1.5 }}>
                   Deterministic safety rules require human review; this case cannot be auto-resolved.
                 </div>
               </div>
@@ -826,8 +817,7 @@ export default function CaseDetail({ caseId, onBack }: Props) {
                 gap: 8,
               }}
             >
-              <span style={{ fontSize: 13 }}>ℹ️</span>
-              <span className="font-body text-slate" style={{ fontSize: 12, fontStyle: 'italic' }}>
+                            <span className="font-body text-slate" style={{ fontSize: 14, fontStyle: 'italic' }}>
                 AI recommendation is advisory. Final dispute action requires human review and authorization.
               </span>
             </div>
@@ -847,7 +837,7 @@ export default function CaseDetail({ caseId, onBack }: Props) {
               padding: '24px',
               borderLeft: '4px solid var(--color-teal)',
               background: 'var(--color-ink-light)',
-              boxShadow: '0 2px 12px rgba(0,0,0,0.3)',
+              boxShadow: 'none',
             }}
           >
             {/* Active Reviewer Input Bar */}
@@ -863,7 +853,7 @@ export default function CaseDetail({ caseId, onBack }: Props) {
             >
               <span
                 className="font-mono text-slate-light"
-                style={{ fontSize: 11, letterSpacing: '0.08em', textTransform: 'uppercase', fontWeight: 600 }}
+                style={{ fontSize: 14, fontWeight: 600 }}
               >
                 Active Reviewer:
               </span>
@@ -878,7 +868,7 @@ export default function CaseDetail({ caseId, onBack }: Props) {
                   color: 'var(--color-white)',
                   padding: '5px 10px',
                   borderRadius: 6,
-                  fontSize: 11,
+                  fontSize: 14,
                   fontFamily: 'var(--font-mono)',
                   width: 150,
                 }}
@@ -900,7 +890,7 @@ export default function CaseDetail({ caseId, onBack }: Props) {
                   <div>
                     <span
                       className="font-mono text-slate"
-                      style={{ fontSize: 10, letterSpacing: '0.08em', textTransform: 'uppercase' }}
+                      style={{ fontSize: 14 }}
                     >
                       Recorded Decision
                     </span>
@@ -912,13 +902,13 @@ export default function CaseDetail({ caseId, onBack }: Props) {
                     </div>
                   </div>
                   <div style={{ textAlign: 'right' }}>
-                    <span className="font-mono text-slate" style={{ fontSize: 10, display: 'block' }}>
-                      DECISION TIMESTAMP
+                    <span className="font-mono text-slate" style={{ fontSize: 14, display: 'block' }}>
+                      Decision timestamp
                     </span>
-                    <span className="font-mono text-white" style={{ fontSize: 12 }}>
+                    <span className="font-mono text-white" style={{ fontSize: 14 }}>
                       {c.decision_timestamp ? formatDate(c.decision_timestamp) : 'Recorded'}
                     </span>
-                    <span className="font-mono text-slate" style={{ fontSize: 10, display: 'block', marginTop: 2 }}>
+                    <span className="font-mono text-slate" style={{ fontSize: 14, display: 'block', marginTop: 2 }}>
                       By: {c.reviewer_id || reviewerId}
                     </span>
                   </div>
@@ -936,11 +926,11 @@ export default function CaseDetail({ caseId, onBack }: Props) {
                   >
                     <span
                       className="font-mono text-slate"
-                      style={{ fontSize: 10, textTransform: 'uppercase', display: 'block', marginBottom: 4 }}
+                      style={{ fontSize: 14, display: 'block', marginBottom: 4 }}
                     >
                       Reviewer Notes
                     </span>
-                    <span className="font-body text-slate-light" style={{ fontSize: 13, lineHeight: 1.5 }}>
+                    <span className="font-body text-slate-light" style={{ fontSize: 15, lineHeight: 1.5 }}>
                       {c.reviewer_notes}
                     </span>
                   </div>
@@ -950,9 +940,7 @@ export default function CaseDetail({ caseId, onBack }: Props) {
                   <span
                     className="font-mono text-slate"
                     style={{
-                      fontSize: 11,
-                      letterSpacing: '0.08em',
-                      textTransform: 'uppercase',
+                      fontSize: 14,
                       display: 'block',
                       marginBottom: 10,
                       fontWeight: 600,
@@ -969,15 +957,14 @@ export default function CaseDetail({ caseId, onBack }: Props) {
                         style={{
                           padding: '9px 18px',
                           background: 'var(--color-teal)',
-                          color: '#0B1120',
+                          color: '#ffffff',
                           border: 'none',
                           borderRadius: 6,
                           fontFamily: 'var(--font-mono)',
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: 700,
-                          letterSpacing: '0.04em',
                           cursor: 'pointer',
-                          boxShadow: '0 2px 8px rgba(54,198,174,0.25)',
+                          boxShadow: '0 2px 8px rgba(36, 72, 214,0.25)',
                           transition: 'all 0.15s ease',
                         }}
                         onMouseEnter={(e) => {
@@ -987,7 +974,7 @@ export default function CaseDetail({ caseId, onBack }: Props) {
                           ;(e.currentTarget as HTMLButtonElement).style.background = 'var(--color-teal)'
                         }}
                       >
-                        ✓ Mark Case Resolved
+                        Mark Case Resolved
                       </button>
                     )}
                     {c.status !== 'CLOSED' && c.status !== 'closed' && (
@@ -1002,7 +989,7 @@ export default function CaseDetail({ caseId, onBack }: Props) {
                           color: 'var(--color-slate-light)',
                           borderRadius: 6,
                           fontFamily: 'var(--font-mono)',
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: 600,
                           cursor: 'pointer',
                           transition: 'all 0.15s ease',
@@ -1028,9 +1015,7 @@ export default function CaseDetail({ caseId, onBack }: Props) {
                   <span
                     className="font-mono text-slate"
                     style={{
-                      fontSize: 11,
-                      letterSpacing: '0.08em',
-                      textTransform: 'uppercase',
+                      fontSize: 14,
                       display: 'block',
                       marginBottom: 6,
                       fontWeight: 600,
@@ -1050,7 +1035,7 @@ export default function CaseDetail({ caseId, onBack }: Props) {
                       border: '1px solid var(--color-ink-border)',
                       borderRadius: 7,
                       color: 'var(--color-white)',
-                      fontSize: 13,
+                      fontSize: 15,
                       fontFamily: 'var(--font-body)',
                       boxSizing: 'border-box' as const,
                       resize: 'vertical' as const,
@@ -1066,16 +1051,14 @@ export default function CaseDetail({ caseId, onBack }: Props) {
                     style={{
                       width: '100%',
                       padding: '11px 18px',
-                      background: 'rgba(54, 198, 174, 0.12)',
+                      background: 'rgba(36, 72, 214, 0.12)',
                       border: '1px solid var(--color-teal)',
                       color: 'var(--color-teal)',
                       borderRadius: 7,
                       fontFamily: 'var(--font-mono)',
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: 700,
                       cursor: 'pointer',
-                      letterSpacing: '0.06em',
-                      textTransform: 'uppercase',
                       transition: 'background 0.15s ease',
                       display: 'flex',
                       alignItems: 'center',
@@ -1083,13 +1066,13 @@ export default function CaseDetail({ caseId, onBack }: Props) {
                       gap: 8,
                     }}
                     onMouseEnter={(e) => {
-                      ;(e.currentTarget as HTMLButtonElement).style.background = 'rgba(54, 198, 174, 0.22)'
+                      ;(e.currentTarget as HTMLButtonElement).style.background = 'rgba(36, 72, 214, 0.22)'
                     }}
                     onMouseLeave={(e) => {
-                      ;(e.currentTarget as HTMLButtonElement).style.background = 'rgba(54, 198, 174, 0.12)'
+                      ;(e.currentTarget as HTMLButtonElement).style.background = 'rgba(36, 72, 214, 0.12)'
                     }}
                   >
-                    ✓ Approve Claim (Refund Customer)
+                    Approve Claim (Refund Customer)
                   </button>
 
                   <button
@@ -1099,16 +1082,14 @@ export default function CaseDetail({ caseId, onBack }: Props) {
                     style={{
                       width: '100%',
                       padding: '11px 18px',
-                      background: 'rgba(54, 198, 174, 0.05)',
+                      background: 'rgba(36, 72, 214, 0.05)',
                       border: '1px solid var(--color-teal)',
                       color: 'var(--color-teal)',
                       borderRadius: 7,
                       fontFamily: 'var(--font-mono)',
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: 700,
                       cursor: 'pointer',
-                      letterSpacing: '0.06em',
-                      textTransform: 'uppercase',
                       transition: 'background 0.15s ease',
                       display: 'flex',
                       alignItems: 'center',
@@ -1116,10 +1097,10 @@ export default function CaseDetail({ caseId, onBack }: Props) {
                       gap: 8,
                     }}
                     onMouseEnter={(e) => {
-                      ;(e.currentTarget as HTMLButtonElement).style.background = 'rgba(54, 198, 174, 0.16)'
+                      ;(e.currentTarget as HTMLButtonElement).style.background = 'rgba(36, 72, 214, 0.16)'
                     }}
                     onMouseLeave={(e) => {
-                      ;(e.currentTarget as HTMLButtonElement).style.background = 'rgba(54, 198, 174, 0.05)'
+                      ;(e.currentTarget as HTMLButtonElement).style.background = 'rgba(36, 72, 214, 0.05)'
                     }}
                   >
                     Contest Dispute (Representment)
@@ -1132,16 +1113,14 @@ export default function CaseDetail({ caseId, onBack }: Props) {
                     style={{
                       width: '100%',
                       padding: '11px 18px',
-                      background: 'rgba(240, 168, 48, 0.08)',
+                      background: 'rgba(168, 84, 0, 0.08)',
                       border: '1px solid var(--color-amber)',
                       color: 'var(--color-amber)',
                       borderRadius: 7,
                       fontFamily: 'var(--font-mono)',
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: 700,
                       cursor: 'pointer',
-                      letterSpacing: '0.06em',
-                      textTransform: 'uppercase',
                       transition: 'background 0.15s ease',
                       display: 'flex',
                       alignItems: 'center',
@@ -1149,10 +1128,10 @@ export default function CaseDetail({ caseId, onBack }: Props) {
                       gap: 8,
                     }}
                     onMouseEnter={(e) => {
-                      ;(e.currentTarget as HTMLButtonElement).style.background = 'rgba(240, 168, 48, 0.18)'
+                      ;(e.currentTarget as HTMLButtonElement).style.background = 'rgba(168, 84, 0, 0.18)'
                     }}
                     onMouseLeave={(e) => {
-                      ;(e.currentTarget as HTMLButtonElement).style.background = 'rgba(240, 168, 48, 0.08)'
+                      ;(e.currentTarget as HTMLButtonElement).style.background = 'rgba(168, 84, 0, 0.08)'
                     }}
                   >
                     Request More Evidence
@@ -1160,7 +1139,7 @@ export default function CaseDetail({ caseId, onBack }: Props) {
                 </div>
 
                 {decisionError && (
-                  <div className="font-body text-red" style={{ fontSize: 13, marginTop: 12, color: 'var(--color-red)' }}>
+                  <div className="font-body text-red" style={{ fontSize: 15, marginTop: 12, color: 'var(--color-red)' }}>
                     {decisionError}
                   </div>
                 )}
@@ -1187,17 +1166,15 @@ export default function CaseDetail({ caseId, onBack }: Props) {
               onClick={() => setIsUploadOpen(true)}
               style={{
                 background: 'var(--color-teal)',
-                color: '#0B1120',
+                color: '#ffffff',
                 border: 'none',
                 padding: '8px 18px',
                 borderRadius: 6,
                 fontFamily: 'var(--font-mono)',
-                fontSize: 11,
+                fontSize: 14,
                 fontWeight: 700,
-                letterSpacing: '0.05em',
-                textTransform: 'uppercase',
                 cursor: 'pointer',
-                boxShadow: '0 2px 8px rgba(54, 198, 174, 0.25)',
+                boxShadow: '0 2px 8px rgba(36, 72, 214, 0.25)',
                 transition: 'all 0.15s ease',
               }}
               onMouseEnter={(e) => {
@@ -1217,14 +1194,14 @@ export default function CaseDetail({ caseId, onBack }: Props) {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
             <span
               className="font-mono text-slate"
-              style={{ fontSize: 11, letterSpacing: '0.08em', textTransform: 'uppercase', fontWeight: 600 }}
+              style={{ fontSize: 14, fontWeight: 600 }}
             >
               Canonical 4-Category Coverage Index
             </span>
             <span
               className="font-mono"
               style={{
-                fontSize: 11,
+                fontSize: 14,
                 color: strengthColor,
                 fontWeight: 700,
                 background: `color-mix(in srgb, ${strengthColor} 12%, transparent)`,
@@ -1275,8 +1252,8 @@ export default function CaseDetail({ caseId, onBack }: Props) {
                   <div
                     key={claim.id}
                     style={{
-                      background: 'rgba(224, 82, 82, 0.08)',
-                      border: '1px solid rgba(224, 82, 82, 0.3)',
+                      background: 'rgba(205, 32, 44, 0.08)',
+                      border: '1px solid rgba(205, 32, 44, 0.3)',
                       borderLeft: '4px solid var(--color-red)',
                       padding: '14px 18px',
                       borderRadius: '0 8px 8px 0',
@@ -1284,14 +1261,14 @@ export default function CaseDetail({ caseId, onBack }: Props) {
                   >
                     <div
                       className="font-mono"
-                      style={{ color: 'var(--color-red)', fontSize: 11, letterSpacing: '0.08em', marginBottom: 6, fontWeight: 700 }}
+                      style={{ color: 'var(--color-red)', fontSize: 14, marginBottom: 6, fontWeight: 700 }}
                     >
-                      CONTRADICTION DETECTED
+                      Contradiction detected
                     </div>
-                    <p className="font-body text-white" style={{ fontSize: 13, margin: 0, lineHeight: 1.5 }}>
+                    <p className="font-body text-white" style={{ fontSize: 15, margin: 0, lineHeight: 1.5 }}>
                       {claim.claim_text}
                     </p>
-                    <div className="font-body text-slate" style={{ fontSize: 12, marginTop: 6 }}>
+                    <div className="font-body text-slate" style={{ fontSize: 14, marginTop: 6 }}>
                       Conflicting evidence identified — case requires human analyst review.
                     </div>
                   </div>
@@ -1333,15 +1310,15 @@ export default function CaseDetail({ caseId, onBack }: Props) {
               maxWidth: 460,
               width: '100%',
               padding: 28,
-              boxShadow: '0 20px 40px rgba(0,0,0,0.5)',
+              boxShadow: 'none',
               border: '1px solid var(--color-ink-border)',
               background: 'var(--color-ink-light)',
             }}
           >
-            <h3 className="font-mono text-white" style={{ margin: '0 0 12px 0', fontSize: 16, letterSpacing: '0.04em' }}>
+            <h3 className="font-mono text-white" style={{ margin: '0 0 12px 0', fontSize: 16 }}>
               Confirm {confirmAction.toUpperCase().replace(/_/g, ' ')}
             </h3>
-            <p className="font-body text-slate-light" style={{ fontSize: 13, lineHeight: 1.6, marginBottom: 24 }}>
+            <p className="font-body text-slate-light" style={{ fontSize: 15, lineHeight: 1.6, marginBottom: 24 }}>
               Are you sure you want to record this decision? This will append an immutable record to the audit trail with
               reviewer ID <strong style={{ color: 'var(--color-white)' }}>{reviewerId}</strong>.
             </p>
@@ -1357,12 +1334,12 @@ export default function CaseDetail({ caseId, onBack }: Props) {
                   borderRadius: 7,
                   cursor: 'pointer',
                   fontFamily: 'var(--font-mono)',
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: 600,
                   transition: 'background 0.15s ease, color 0.15s ease',
                 }}
                 onMouseEnter={(e) => {
-                  ;(e.currentTarget as HTMLButtonElement).style.background = '#1E2D45'
+                  ;(e.currentTarget as HTMLButtonElement).style.background = '#7f98a6'
                   ;(e.currentTarget as HTMLButtonElement).style.color = 'var(--color-white)'
                 }}
                 onMouseLeave={(e) => {
@@ -1384,16 +1361,15 @@ export default function CaseDetail({ caseId, onBack }: Props) {
                 }}
                 style={{
                   background: 'var(--color-teal)',
-                  color: '#0B1120',
+                  color: '#ffffff',
                   border: 'none',
                   padding: '9px 20px',
                   borderRadius: 7,
                   cursor: 'pointer',
                   fontFamily: 'var(--font-mono)',
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: 700,
-                  letterSpacing: '0.04em',
-                  boxShadow: '0 2px 8px rgba(54,198,174,0.3)',
+                  boxShadow: '0 2px 8px rgba(36, 72, 214,0.3)',
                   transition: 'background 0.15s ease',
                 }}
                 onMouseEnter={(e) => {
@@ -1431,19 +1407,19 @@ export default function CaseDetail({ caseId, onBack }: Props) {
               maxWidth: 520,
               width: '100%',
               padding: 28,
-              boxShadow: '0 20px 40px rgba(0,0,0,0.5)',
+              boxShadow: 'none',
               border: '1px solid var(--color-ink-border)',
               background: 'var(--color-ink-light)',
             }}
           >
-            <h3 className="font-mono text-white" style={{ margin: '0 0 18px 0', fontSize: 16, letterSpacing: '0.04em' }}>
+            <h3 className="font-mono text-white" style={{ margin: '0 0 18px 0', fontSize: 16 }}>
               Upload Dispute Evidence
             </h3>
             <form onSubmit={handleUploadSubmit}>
               <div style={{ marginBottom: 16 }}>
                 <label
                   className="font-mono text-slate-light"
-                  style={{ fontSize: 11, display: 'block', marginBottom: 6, letterSpacing: '0.06em', textTransform: 'uppercase' }}
+                  style={{ fontSize: 14, display: 'block', marginBottom: 6 }}
                 >
                   Canonical Category
                 </label>
@@ -1457,7 +1433,7 @@ export default function CaseDetail({ caseId, onBack }: Props) {
                     border: '1px solid var(--color-ink-border)',
                     borderRadius: 7,
                     color: 'var(--color-white)',
-                    fontSize: 13,
+                    fontSize: 15,
                     fontFamily: 'var(--font-body)',
                   }}
                 >
@@ -1471,7 +1447,7 @@ export default function CaseDetail({ caseId, onBack }: Props) {
               <div style={{ marginBottom: 16 }}>
                 <label
                   className="font-mono text-slate-light"
-                  style={{ fontSize: 11, display: 'block', marginBottom: 6, letterSpacing: '0.06em', textTransform: 'uppercase' }}
+                  style={{ fontSize: 14, display: 'block', marginBottom: 6 }}
                 >
                   Evidence Type Slug
                 </label>
@@ -1488,7 +1464,7 @@ export default function CaseDetail({ caseId, onBack }: Props) {
                     border: '1px solid var(--color-ink-border)',
                     borderRadius: 7,
                     color: 'var(--color-white)',
-                    fontSize: 13,
+                    fontSize: 15,
                     boxSizing: 'border-box' as const,
                     fontFamily: 'var(--font-body)',
                   }}
@@ -1498,7 +1474,7 @@ export default function CaseDetail({ caseId, onBack }: Props) {
               <div style={{ marginBottom: 16 }}>
                 <label
                   className="font-mono text-slate-light"
-                  style={{ fontSize: 11, display: 'block', marginBottom: 6, letterSpacing: '0.06em', textTransform: 'uppercase' }}
+                  style={{ fontSize: 14, display: 'block', marginBottom: 6 }}
                 >
                   Attach File (Stored in PostgreSQL)
                 </label>
@@ -1512,7 +1488,7 @@ export default function CaseDetail({ caseId, onBack }: Props) {
                     border: '1px solid var(--color-ink-border)',
                     borderRadius: 7,
                     color: 'var(--color-slate-light)',
-                    fontSize: 12,
+                    fontSize: 14,
                     boxSizing: 'border-box' as const,
                   }}
                 />
@@ -1521,7 +1497,7 @@ export default function CaseDetail({ caseId, onBack }: Props) {
               <div style={{ marginBottom: 20 }}>
                 <label
                   className="font-mono text-slate-light"
-                  style={{ fontSize: 11, display: 'block', marginBottom: 6, letterSpacing: '0.06em', textTransform: 'uppercase' }}
+                  style={{ fontSize: 14, display: 'block', marginBottom: 6 }}
                 >
                   Description / Context
                 </label>
@@ -1537,7 +1513,7 @@ export default function CaseDetail({ caseId, onBack }: Props) {
                     border: '1px solid var(--color-ink-border)',
                     borderRadius: 7,
                     color: 'var(--color-white)',
-                    fontSize: 13,
+                    fontSize: 15,
                     boxSizing: 'border-box' as const,
                     fontFamily: 'var(--font-body)',
                     resize: 'vertical' as const,
@@ -1546,7 +1522,7 @@ export default function CaseDetail({ caseId, onBack }: Props) {
               </div>
 
               {uploadError && (
-                <div className="font-body text-red" style={{ fontSize: 12, marginBottom: 14, color: 'var(--color-red)' }}>
+                <div className="font-body text-red" style={{ fontSize: 14, marginBottom: 14, color: 'var(--color-red)' }}>
                   {uploadError}
                 </div>
               )}
@@ -1563,12 +1539,12 @@ export default function CaseDetail({ caseId, onBack }: Props) {
                     borderRadius: 7,
                     cursor: 'pointer',
                     fontFamily: 'var(--font-mono)',
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: 600,
                     transition: 'background 0.15s ease, color 0.15s ease',
                   }}
                   onMouseEnter={(e) => {
-                    ;(e.currentTarget as HTMLButtonElement).style.background = '#1E2D45'
+                    ;(e.currentTarget as HTMLButtonElement).style.background = '#7f98a6'
                     ;(e.currentTarget as HTMLButtonElement).style.color = 'var(--color-white)'
                   }}
                   onMouseLeave={(e) => {
@@ -1583,16 +1559,15 @@ export default function CaseDetail({ caseId, onBack }: Props) {
                   disabled={uploading}
                   style={{
                     background: 'var(--color-teal)',
-                    color: '#0B1120',
+                    color: '#ffffff',
                     border: 'none',
                     padding: '9px 20px',
                     borderRadius: 7,
                     cursor: 'pointer',
                     fontFamily: 'var(--font-mono)',
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: 700,
-                    letterSpacing: '0.04em',
-                    boxShadow: '0 2px 8px rgba(54,198,174,0.3)',
+                    boxShadow: '0 2px 8px rgba(36, 72, 214,0.3)',
                     transition: 'background 0.15s ease',
                   }}
                   onMouseEnter={(e) => {

@@ -1,6 +1,5 @@
 /* ==========================================================================
-   PayProof AI — Global Design System
-   Premium Dark Fintech — Enterprise Investigation Platform
+   PayProof AI: shared colours, type and motion
    ========================================================================== */
 
 @import "tailwindcss";
@@ -10,34 +9,34 @@
    -------------------------------------------------------------------------- */
 @theme {
   /* Core backgrounds */
-  --color-ink:        #0B1120;   /* Page background — deep navy */
-  --color-ink-light:  #121C2E;   /* Card surfaces */
-  --color-ink-mid:    #182438;   /* Secondary surfaces, hover backgrounds */
-  --color-ink-border: #1E2D45;   /* Subtle borders */
+  --color-ink:        #dbe6ec;   
+  --color-ink-light:  #ffffff;   
+  --color-ink-mid:    #edf3f6;   
+  --color-ink-border: #b5c7d1;   
 
   /* Semantic surfaces */
-  --color-paper:      #F6F2E9;   /* Evidence cards, light surfaces */
+  --color-paper:      #fff1e6;   
 
   /* Brand accent */
-  --color-teal:       #36C6AE;   /* Primary accent — supported, success */
-  --color-teal-dim:   #2A9E8A;   /* Teal hover state */
-  --color-teal-bg:    rgba(54, 198, 174, 0.10); /* Teal translucent bg */
+  --color-teal:       #2448d6;   
+  --color-teal-dim:   #1836ab;   
+  --color-teal-bg:    rgba(36, 72, 214, 0.10); 
 
   /* Status colors */
-  --color-amber:      #F0A830;   /* Warning — weak/borderline */
-  --color-amber-bg:   rgba(240, 168, 48, 0.10);
-  --color-red:        #E05252;   /* Danger — contradicted, escalated */
-  --color-red-bg:     rgba(224, 82, 82, 0.10);
-  --color-green:      #4ADE80;   /* Success confirmation */
+  --color-amber:      #a85400;   
+  --color-amber-bg:   rgba(168, 84, 0, 0.10);
+  --color-red:        #cd202c;   
+  --color-red-bg:     rgba(205, 32, 44, 0.10);
+  --color-green:      #2448d6;   
 
   /* Text hierarchy */
-  --color-white:      #F1F5F9;   /* Primary text — off-white */
-  --color-slate:      #64748B;   /* Secondary text — muted blue-grey */
-  --color-slate-light:#94A3B8;   /* Tertiary text */
+  --color-white:      #0d1b26;   
+  --color-slate:      #4b5f6c;   
+  --color-slate-light:#34495a;   
 
   /* Typography */
-  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'Archivo', system-ui, sans-serif;
+  --font-body: 'Archivo', system-ui, sans-serif;
 
   /* Font sizes */
   --text-meta:    13px;
@@ -59,7 +58,7 @@
 }
 
 html {
-  font-size: 15px;
+  font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -77,7 +76,7 @@ body {
 
 /* Global selection */
 ::selection {
-  background: rgba(54, 198, 174, 0.25);
+  background: rgba(36, 72, 214, 0.25);
   color: var(--color-white);
 }
 
@@ -89,7 +88,7 @@ body {
 .font-mono   { font-family: var(--font-mono); }
 .font-body   { font-family: var(--font-body); }
 
-.text-meta    { font-size: 13px; line-height: 1.4; }
+.text-meta    { font-size: 15px; line-height: 1.4; }
 .text-body    { font-size: 15px; line-height: 1.6; }
 .text-section { font-size: 20px; line-height: 1.3; }
 .text-title   { font-size: 32px; line-height: 1.2; }
@@ -104,12 +103,13 @@ body {
 .text-paper       { color: var(--color-paper); }
 
 /* Verdict left-edge accent */
-.verdict-edge-teal  { border-left: 3px solid var(--color-teal); }
-.verdict-edge-amber { border-left: 3px solid var(--color-amber); }
-.verdict-edge-red   { border-left: 3px solid var(--color-red); }
-.verdict-edge-slate { border-left: 3px solid var(--color-ink-border); }
+.verdict-edge-teal { border-left: 8px solid var(--color-teal); }
+.verdict-edge-amber { border-left: 8px solid var(--color-amber); }
+.verdict-edge-red { border-left: 8px solid var(--color-red); }
+.verdict-edge-slate { border-left: 8px solid var(--color-ink-border); }
 
 /* Status badge */
+.badge::first-letter { text-transform: uppercase; }
 .badge {
   display: inline-flex;
   align-items: center;
@@ -117,23 +117,22 @@ body {
   padding: 3px 10px;
   border-radius: 5px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  
   white-space: nowrap;
 }
-.badge-teal  { background: rgba(54, 198, 174, 0.12);  color: var(--color-teal);  border: 1px solid rgba(54, 198, 174, 0.25); }
-.badge-amber { background: rgba(240, 168, 48, 0.12);  color: var(--color-amber); border: 1px solid rgba(240, 168, 48, 0.25); }
-.badge-red   { background: rgba(224, 82, 82, 0.12);   color: var(--color-red);   border: 1px solid rgba(224, 82, 82, 0.25); }
+.badge-teal  { background: rgba(36, 72, 214, 0.12);  color: var(--color-teal);  border: 1px solid rgba(36, 72, 214, 0.25); }
+.badge-amber { background: rgba(168, 84, 0, 0.12);  color: var(--color-amber); border: 1px solid rgba(168, 84, 0, 0.25); }
+.badge-red   { background: rgba(205, 32, 44, 0.12);   color: var(--color-red);   border: 1px solid rgba(205, 32, 44, 0.25); }
 .badge-slate { background: rgba(100, 116, 139, 0.12); color: var(--color-slate-light); border: 1px solid rgba(100, 116, 139, 0.25); }
 
 /* Card surface */
 .card {
   background: var(--color-ink-light);
   border: 1px solid var(--color-ink-border);
-  border-radius: 8px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
+  border-radius: 14px;
+
 }
 
 /* Focus ring for accessibility */
@@ -149,7 +148,7 @@ input, textarea, select {
 input:focus, textarea:focus, select:focus {
   outline: none;
   border-color: var(--color-teal) !important;
-  box-shadow: 0 0 0 3px rgba(54, 198, 174, 0.12);
+  box-shadow: 0 0 0 3px rgba(36, 72, 214, 0.12);
 }
 
 /* Button base */
@@ -174,10 +173,9 @@ button:disabled {
 .case-flow { padding: 18px 20px 20px; margin: 28px 0; }
 .case-flow-title {
   margin-bottom: 16px;
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  
   color: var(--color-slate-light);
 }
 .case-flow ol { display: grid; grid-template-columns: repeat(5, 1fr); list-style: none; }
@@ -197,11 +195,11 @@ button:disabled {
   margin-bottom: 10px;
   border: 1px solid var(--color-slate);
   border-radius: 17px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
 }
-.case-flow strong { display: block; font-size: 13px; font-weight: 600; }
-.case-flow-text { display: block; font-size: 12px; line-height: 1.4; color: var(--color-slate-light); }
+.case-flow strong { display: block; font-size: 15px; font-weight: 600; }
+.case-flow-text { display: block; font-size: 15px; line-height: 1.4; color: var(--color-slate-light); }
 
 .case-flow-line {
   position: absolute;
@@ -283,3 +281,37 @@ button:disabled {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .chart-grow .recharts-bar-rectangle { transform: none; }
 }
+
+h1, h2, h3 { font-family: var(--font-body); font-stretch: 112%; text-wrap: balance; }
+
+/* --------------------------------------------------------------------------
+   Opening picture: three pieces of evidence pass the scanner, then the stamp lands
+   -------------------------------------------------------------------------- */
+.desk { position: relative; overflow: clip; background: #0d1b26; color: #fff; }
+.desk-inner { display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; gap: 2rem; max-width: 1200px; min-height: 27rem; margin: 0 auto; padding: 2.5rem 24px; }
+.desk h1 { font-size: clamp(2.5rem, 5.4vw, 4.6rem); font-weight: 800; line-height: 0.98; letter-spacing: -0.03em; }
+.desk p { max-width: 31rem; margin-top: 1.2rem; font-size: 1.15rem; line-height: 1.5; color: #c9d8e1; }
+.desk svg { width: 100%; overflow: visible; }
+.slip-1, .slip-2, .slip-3 { transform-box: fill-box; transform-origin: center; animation: slip-in 9s cubic-bezier(0.2, 0.9, 0.3, 1) infinite both; }
+.slip-2 { animation-delay: 0.45s; }
+.slip-3 { animation-delay: 0.9s; }
+.scan { animation: scan 9s ease-in-out infinite; }
+.tick { stroke-dasharray: 60; animation: tick 9s ease-out infinite both; }
+.tick-2 { animation-delay: 0.4s; }
+.tick-3 { animation-delay: 0.8s; }
+.seal { transform-box: fill-box; transform-origin: center; animation: seal 9s cubic-bezier(0.5, 0, 0.3, 1.5) infinite both; }
+
+@keyframes slip-in { 0% { opacity: 0; transform: translateY(190px) rotate(16deg); } 9%, 90% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; transform: translateX(240px) rotate(10deg); } }
+@keyframes scan { 0%, 17% { opacity: 0; transform: translateX(0); } 20% { opacity: 1; transform: translateX(0); } 45% { opacity: 1; transform: translateX(515px); } 48%, 100% { opacity: 0; transform: translateX(515px); } }
+@keyframes tick { 0%, 27% { stroke-dashoffset: 60; } 33%, 90% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes seal { 0%, 52% { opacity: 0; transform: scale(3) rotate(24deg); } 57%, 90% { opacity: 1; transform: rotate(-9deg); } 96%, 100% { opacity: 0; transform: translateX(240px); } }
+
+@media (max-width: 860px) {
+  .desk-inner { grid-template-columns: 1fr; gap: 1.5rem; padding: 2rem 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .scan { opacity: 0; } .seal { transform: rotate(-9deg); } }
+
+/* Numbers keep the same width, so amounts line up */
+.font-mono { font-variant-numeric: tabular-nums; }
+nav button, nav span { white-space: nowrap; }
+@media (max-width: 480px) { nav > div { padding: 0 14px !important; } nav svg { display: none; } nav button { padding: 8px 10px !important; } }

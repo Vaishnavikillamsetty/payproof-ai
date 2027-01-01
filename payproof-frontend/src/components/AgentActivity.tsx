@@ -38,23 +38,23 @@ export default function AgentActivity({ audit }: Props) {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <span style={{ fontSize: 16 }}>&#x1F916;</span>
+          
           <div style={{ textAlign: 'left' }}>
-            <div className="font-mono" style={{ fontSize: 13, color: 'var(--color-white)', fontWeight: 600, letterSpacing: '0.05em' }}>
-              AI INVESTIGATION
+            <div className="font-mono" style={{ fontSize: 15, color: 'var(--color-white)', fontWeight: 600 }}>
+              AI investigation
             </div>
-            <div className="font-body text-slate" style={{ fontSize: 12, marginTop: 2 }}>
+            <div className="font-body text-slate" style={{ fontSize: 14, marginTop: 2 }}>
               {isMock ? (
-                <span style={{ color: 'var(--color-teal)' }}>DEMO RULE-BASED INVESTIGATION</span>
+                <span style={{ color: 'var(--color-teal)' }}>Demo, using fixed rules</span>
               ) : usedFallback ? (
-                <span style={{ color: 'var(--color-amber)' }}>&#x26A0; DETERMINISTIC FALLBACK</span>
+                <span style={{ color: 'var(--color-amber)' }}>Fixed rules, because AI was unavailable</span>
               ) : (
-                <span style={{ color: 'var(--color-teal)' }}>AI AGENT INVESTIGATION</span>
+                <span style={{ color: 'var(--color-teal)' }}>Done by the AI agent</span>
               )}
             </div>
           </div>
         </div>
-        <span className="font-mono text-slate" style={{ fontSize: 12, transform: expanded ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }}>&#x25BC;</span>
+        <span className="font-mono text-slate" style={{ fontSize: 14, transform: expanded ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }}>&#x25BC;</span>
       </button>
 
       {expanded && (
@@ -62,21 +62,21 @@ export default function AgentActivity({ audit }: Props) {
           
           {isMock ? (
             <div style={{ paddingLeft: 20, marginBottom: 20 }}>
-              <p className="font-body text-slate" style={{ fontSize: 12, fontStyle: 'italic', marginBottom: 16 }}>
+              <p className="font-body text-slate" style={{ fontSize: 14, fontStyle: 'italic', marginBottom: 16 }}>
                 Deterministic safety analysis used because live AI verification is unavailable.
               </p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                  <span style={{ color: 'var(--color-teal)' }}>&#x2713;</span><span className="font-mono text-white" style={{ fontSize: 12 }}>Case analyzed</span>
+                  <span style={{ color: 'var(--color-teal)' }}>&#x2713;</span><span className="font-mono text-white" style={{ fontSize: 14 }}>Case analyzed</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                  <span style={{ color: 'var(--color-teal)' }}>&#x2713;</span><span className="font-mono text-white" style={{ fontSize: 12 }}>Evidence collected</span>
+                  <span style={{ color: 'var(--color-teal)' }}>&#x2713;</span><span className="font-mono text-white" style={{ fontSize: 14 }}>Evidence collected</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                  <span style={{ color: 'var(--color-teal)' }}>&#x2713;</span><span className="font-mono text-white" style={{ fontSize: 12 }}>Claims compared</span>
+                  <span style={{ color: 'var(--color-teal)' }}>&#x2713;</span><span className="font-mono text-white" style={{ fontSize: 14 }}>Claims compared</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                  <span style={{ color: 'var(--color-teal)' }}>&#x2713;</span><span className="font-mono text-white" style={{ fontSize: 12 }}>Decision policy applied</span>
+                  <span style={{ color: 'var(--color-teal)' }}>&#x2713;</span><span className="font-mono text-white" style={{ fontSize: 14 }}>Decision policy applied</span>
                 </div>
               </div>
             </div>
@@ -94,13 +94,13 @@ export default function AgentActivity({ audit }: Props) {
                       }} />
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                         <div>
-                          <span className="font-mono" style={{ fontSize: 11, color: 'var(--color-slate-light)', display: 'block' }}>
+                          <span className="font-mono" style={{ fontSize: 14, color: 'var(--color-slate-light)', display: 'block' }}>
                             STEP {i + 1}
                           </span>
-                          <span className="font-mono" style={{ fontSize: 13, color: 'var(--color-white)', fontWeight: 600 }}>
+                          <span className="font-mono" style={{ fontSize: 15, color: 'var(--color-white)', fontWeight: 600 }}>
                             {TOOL_LABEL[tc.tool] ?? tc.tool}
                           </span>
-                          <span className="font-mono" style={{ fontSize: 11, color: 'var(--color-teal)', display: 'block', marginTop: 4 }}>
+                          <span className="font-mono" style={{ fontSize: 14, color: 'var(--color-teal)', display: 'block', marginTop: 4 }}>
                             &#x2713; Completed
                           </span>
                         </div>
@@ -116,18 +116,18 @@ export default function AgentActivity({ audit }: Props) {
             <div style={{
               display: 'flex', alignItems: 'center', gap: 10,
               padding: '12px 16px', borderRadius: 6,
-              background: 'rgba(63,167,150,0.08)', border: '1px solid rgba(63,167,150,0.2)',
+              background: 'rgba(36, 72, 214,0.08)', border: '1px solid rgba(36, 72, 214,0.2)',
             }}>
-              <span style={{ fontSize: 16 }}>&#x1F916;</span>
+              
               <div>
-                <span className="font-mono" style={{ fontSize: 13, color: 'var(--color-teal)', fontWeight: 600 }}>
-                  RECOMMENDATION GENERATED
+                <span className="font-mono" style={{ fontSize: 15, color: 'var(--color-teal)', fontWeight: 600 }}>
+                  Recommendation generated
                 </span>
-                <div className="font-mono" style={{ fontSize: 12, color: 'var(--color-white)', marginTop: 4 }}>
+                <div className="font-mono" style={{ fontSize: 14, color: 'var(--color-white)', marginTop: 4 }}>
                   {typeof recStep.detail?.recommended_action === 'string' ? recStep.detail.recommended_action.toUpperCase() : 'COMPLETED'}
                 </div>
                 {usedFallback && (
-                  <div className="font-body" style={{ fontSize: 12, color: 'var(--color-amber)', marginTop: 4 }}>
+                  <div className="font-body" style={{ fontSize: 14, color: 'var(--color-amber)', marginTop: 4 }}>
                     AI model unavailable - safety rules generated recommendation
                   </div>
                 )}
